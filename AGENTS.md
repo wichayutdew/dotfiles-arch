@@ -45,11 +45,22 @@ Run the saved plan through an explicit gate before ending the turn:
 - New descriptions: use only verified repository or host template fields. If no template is available, create without supplying a description, read back the host-generated description, and edit only the workflow-owned marker region.
 - Existing PRs/MRs: preserve the title and text outside workflow-owned markers. Append a marker region if needed.
 
+## Software factory workflows
+
+Use the skill that matches the user's request, even when the user does not name it.
+
+- For implementation requests, use `work`. Once the PR or MR is open, use `mr-comment` to triage review feedback and iterate until the review is addressed.
+- When asked to review specific changes, use `mr-review`.
+- For investigation requests, use `investigate`.
+- When asked to break down an investigation into work items, use `breakdown`.
+
+Whenever the user raises a concern, repeats a request, corrects the agent, or offers a suggestion, use `iterative-improvement` alongside the current task. This applies throughout the session, including during declarative workflow steps. If the skill is unavailable, acknowledge the feedback and apply it directly to the current task.
+
 ## Skills and delegation
 
 - When explicitly asked to use a skill, read its `SKILL.md` and follow its sequence, gates, and deliverables. A passing mention is not an invocation.
 - Use subagents when independent work benefits from delegation and the active rules permit it.
-- During declarative workflow steps, do not launch subagents. Read only skills listed in the step YAML unless the user explicitly invokes another skill.
+- During declarative workflow steps, do not launch subagents. Read skills listed in the step YAML, skills explicitly invoked by the user, and `iterative-improvement` when the feedback rule above applies.
 
 ## Execution and communication
 
