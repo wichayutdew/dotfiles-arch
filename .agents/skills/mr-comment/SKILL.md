@@ -1,73 +1,26 @@
 ---
 name: mr-comment
-description: Use when addressing, validating, or responding to PR or merge-request review feedback.
+description: Address author-side MR/PR feedback, fixes and missing proof. Babysit a requested MR, story or epic through its agreed endpoint.
 ---
 
 # MR Comment
 
-Run `scripts/...` commands from this skill root (beside `SKILL.md`) or use absolute paths. Markdown links are relative to their containing document.
+Bind the requested review or work handoff by host, project and review number. Assigned independent review belongs to `mr-review`. Read only the active stage and its needed references. A checkpoint carries earlier evidence and decisions by reference. Run bundled helpers from this skill root or by absolute path.
 
-## Concise output
+| Stage | On success | Recovery |
+| --- | --- | --- |
+| [Fetch](workflows/fetch.md) | Use the current observation. Finish or monitor a verified no-action case | Bind source for fresh evaluation |
+| [Checkout source](workflows/checkout-source.md) | Plan against the current head | Gaps → fetch |
+| [Plan](workflows/plan.md) | On approval, implement changes or collect missing proof. Verified reply-only → deliver | Gaps → fetch |
+| [Implement](workflows/implement.md) | Verify approved fixes or evidence | Refresh → fetch |
+| [Verify](workflows/verify.md) | Deliver | Gaps → implement, refresh → fetch |
+| [Deliver](workflows/publish.md) | Finish a one-pass request or continue babysitting | Gaps → implement, refresh → fetch |
+| [Monitor](workflows/monitor.md) (babysitting only) | Continue to the agreed endpoint | New feedback, failed checks or conflicts → fetch |
 
-Apply this format to plans, reports, reviews, replies and chat responses:
+Advance automatically. A handoff resumes the stage. Stop affected work for a material decision or factual blocker and continue independent approved work.
 
-- Lead with the answer, verdict or decision in one short sentence.
-- Prefer compact tables for comparisons, findings, tasks, risks and validation results; keep cells brief.
-- Prefer a small Mermaid diagram for flows, dependencies or interactions when it makes the relationships clearer. If the destination cannot render Mermaid, use a concise numbered flow or bullets.
-- Put necessary detail in short bullets, one point each. Use short prose only for nuance that needs it; keep simple answers to a sentence or a few bullets.
-- Let each table or diagram replace the equivalent prose. Include only visuals that explain the content.
-- Preserve technical facts, evidence links, material limitations, required handoffs and complete required artifact or machine-readable fields. Honor explicitly requested detail; link supporting evidence instead of repeating it. Use plain, concise language without requiring a separate brevity skill.
-
-## Local resources and cleanup
-
-This package includes its own [local code access](generic/local-code-access.md), [host CLI](generic/host-cli.md), and [cleanup script and instructions](generic/cleanup.md); no sibling skill installation is required. Track every newly created clone/worktree. When the user says “clean everything up”, take the cleanup-only route and delete all tracked local resources, including recent clones, using the shipped cleanup helper. Carry the cleanup ledger path in every checkpoint; do not enroll reused existing checkouts.
-
-## Workflow direction
-
-Treat the invoking request and later user steering as the authoritative review-comment request. Derive the hosted-review URL, repository, branch, and unresolved-discussion context from that request and the active workspace.
-
-Execute the linked stages sequentially and automatically. Carry the invoking request and complete source evidence forward using the continuation contract below. After each stage, immediately dispatch its declared outcome route without returning control to the user. `gaps` and `handoff` follow their declared recovery routes automatically.
-
-Collect known user decisions, required authorizations and publication choices in the complete plan-review gate below. After approval, continue every authorized route without routine reconfirmation. If a new material decision or required user action prevents dependent work, raise only that item through the applicable review or clarification route and continue independent approved work. Preserve explicit user exceptions within their stated scope; changed assumptions follow the recovery contract below.
-
-A `blocked` outcome is terminal only when safe continuation is impossible: report the factual blocker, never bypass required evidence, access, authority, or safety checks. Report recoverable stale evidence through the declared recovery route instead.
-
-## Model selection and task delegation
-
-- Use your judgment to choose an available model and supported thinking effort for each task, balancing complexity, quality, latency and cost. The stage table gives starting guidance, not eligibility requirements; adjust it when the task or results warrant it. Respect an explicit user model choice and actual runtime restrictions.
-- The parent agent coordinates the workflow. Spawn a fresh subagent for each bounded task, including stage work, implementation slices, reviews and recovery tasks. This skill authorizes task delegation; it does not approve a plan or authorize publication. A worker assigned a bounded task completes it and returns evidence to the parent rather than recursively spawning a replacement for itself.
-- When model selection is exposed, choose a suitable model from the available options. When model selection or parent-model introspection is unavailable, launch the subagent with its configured/default model and continue. An unknown parent model, unavailable tier catalog or inability to switch models inline is not a blocker. Do not claim a model identity or tier was verified when it was not.
-- If subagent tools are unavailable or dispatch fails, continue the task inline using the available model and briefly record the fallback. Report a blocker only when a real task prerequisite, runtime restriction or required authorization prevents safe progress.
-- Give each worker the original request, bounded scope, applicable stage prompt, approved plan and approval evidence when required, workspace/base/head, full-source references, relevant checks and expected outcome. The parent dispatches subsequent routes and remains accountable for reviewing diffs, checking evidence and reporting results.
-- Run independent tasks concurrently when they can avoid conflicting edits; run dependent stages and tasks sequentially. Preserve the approval gates, workspace restrictions and publication contract across every handoff.
-
-## Fix execution policy
-
-Group related fixes into coherent tasks with scoped paths, applicable repository guidance, dependencies and a testing rationale. Use regression tests where they establish the correction and relevant existing validation for mechanical changes. Honor explicit test requirements and waivers. Run independent ready groups concurrently within runtime capacity, with exclusive file ownership and no conflicting check resources; serialize shared interfaces, resources and mutations. The parent owns integration and Git/index operations, reviews the combined result and reruns checks invalidated by later changes.
-
-## Continuation and recovery
-
-- Keep one resumable task record in the conversation or an approved artifact: current requirements and boundaries, accepted decisions, stage, canonical plan/version or digest, explicit approval evidence, workspace/base/head, full-source references, checks, completed/unconfirmed action IDs and exact remaining work. Template variables denote those artifacts; they do not require a particular orchestrator.
-- Complete evidence may be inline or in stable, readable full-content references. Preserve original source ordering and identities; read missing chunks/pages before deciding. A summary or truncated preview is not source proof. Carry references rather than duplicating entire diffs at every handoff.
-- Resume the same approved artifact/scope after compaction or continuation. Reconcile actual state first; consume an existing Plannotator result/process session before reopening. Feedback revises the same gate; approval advances execution without another nudge.
-- Apply later user corrections and related additions to the same task record, scope, checks and publication contract. When another workflow becomes relevant, integrate its necessary steps into that task without restarting completed stages, duplicating active work or expanding authorization. An explicit instruction to make a small scoped fix directly takes precedence over a redundant skill gate. Revalidate base/head before edits and publication; refresh stale evidence. Re-present affected scope when requirements, verdicts, publication actions or base assumptions invalidate its approval; continue unaffected approved work when its prerequisites remain valid. A user-authorized rebase/continuation remains authorized.
-- Follow declared recovery routes automatically. Retry transient failures with bounded backoff and retained progress; repeated failure without new evidence is a factual blocker. Reconcile ambiguous writes before retrying. Never turn recovery into authority for unrelated edits or remote actions.
-
-## Stages
-
-| Stage | Prompt | Model guidance | Thinking guidance | Outcomes |
-| --- | --- | --- | --- | --- |
-| fetch | [fetch.md](workflows/fetch.md) | fast economical | low | `ready` → checkout-source; `blocked` → terminal report; `handoff` → fetch |
-| checkout-source | [checkout-source.md](workflows/checkout-source.md) | fast economical | low | `ready` → plan; `gaps` → fetch; `blocked` → terminal report; `handoff` → checkout-source |
-| plan | [plan.md](workflows/plan.md) | strong reasoning | high | `ready` → plan review, then implement on approval; `done` → local report; `gaps` → fetch; `blocked` → terminal report; `handoff` → plan |
-| implement | [implement.md](workflows/implement.md) | balanced | medium | `ready` → verify; `refresh` → fetch; `blocked` → terminal report; `handoff` → implement |
-| verify | [verify.md](workflows/verify.md) | balanced | medium | `ready` → deliver; `gaps` → implement; `refresh` → fetch; `blocked` → terminal report; `handoff` → verify |
-| deliver | [publish.md](workflows/publish.md) | fast economical | low | `ready` → done; `done` → local report; `gaps` → implement; `refresh` → fetch; `blocked` → terminal report; `handoff` → deliver |
-
-## Comment-plan approval gate
-
-Build the complete artifact using this skill’s [plan template](generic/plan-template.md), preserving its required headings and fields. Before `plan` continues with `ready`, present that full artifact for approval.
-
-Obtain explicit human approval of the complete artifact before continuing. Include every current comment verdict, implementation choice, validation decision, and exact actionable publication reply in this artifact; do not ask separately. On denial or feedback, revise and re-present the artifact at this gate. After approval, continue under the task record and recovery rules above.
-
-Follow this skill’s [approval review procedure](generic/plannotator-review.md) to present the complete artifact, await the final decision and take the next authorized action. It defines Plannotator execution, permitted fallback when tooling is absent, revision handling and approval scope. A running session or tool failure is not approval.
+- Recover the [task workspace](generic/task-workspace.md), source/target fork identities and dirty baselines before writing. Recover a missing mapped artifact at its recorded path. Standalone inspection is read-only. Register a genuinely new empty root with `python3 /absolute/skill/scripts/cleanup-workspaces.py register-root <absolute-root>` before artifacts. Workers inherit its ledger. [Explicit cleanup](generic/cleanup.md) covers owned resources only.
+- Use the [host CLI](generic/host-cli.md) and [local code access](generic/local-code-access.md) to trace each concern to a current caller or observable behavior. Judge the defect and suggested remedy separately. Group fixes by proven cause, account for each note and follow-up, and recheck earlier replies after local edits even at the same remote SHA. Keep evidenced nits optional. Missing proof can be supplied at the existing revision.
+- Record each implement, decline or already-addressed decision in the [plan template](generic/plan-template.md). Present the evidence, proposed patch or no-code exemption, checks and exact replies together for [human approval](generic/approval-review.md). Honor existing authority. A reply states the decision and reason in one or two sentences. Use the plan’s tone check for a required request, optional suggestion or completed fix.
+- Edit only approved primary/editable paths. Never add source/test comments. Handle a coherent fix inline. Split independent groups only with exclusive paths and checks. The parent owns Git and combined verification. For failed CI, inspect the first relevant failed job and its log. Retry a job only with evidence of a transient failure. Recheck the final tree and required CI on the pushed head before posting a verified fix.
+- [Checkpoint](generic/task-context.md) each stage/action. Return completed evidence by reference and exact remaining work. Keep source revision, approval and receipts in that record. Reconcile uncertain writes before retrying. Report verified delivery and outstanding items. For babysitting, refresh checks, conflicts and required feedback at the endpoint and map the result to the selected story or epic criteria.

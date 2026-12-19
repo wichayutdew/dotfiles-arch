@@ -1,40 +1,33 @@
 # Stage: review
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+Use the request and complete fetch evidence. Review locally without publishing or editing product code; CI never gates review.
 
----
+Use the requirements saved at fetch to select checks. For re-review, first compare the prior and current base, head, requirements, discussions and proof. Carry forward checks whose inputs and exercised path still match. Rerun checks affected by the delta, including consumers outside the diff. Resolve interpretation with the user when it would change the verdict, and continue independent evidence work. Include base, head, scope and material limitations with the findings. A diagram is useful when it explains a changed flow.
 
-Review the fetched change for demonstrated introduced regressions, compatibility failures, security or data-loss risks, performance degradation, or violations of an explicit new-feature contract. Do not publish or edit product code.
+## Evidence and judgment
 
-Input: `the invoking request`
-Evidence: `{{last.summary}}`
+- Compare `git diff <base_sha>...<head_sha>` and `git show <base_sha>:<path>`. Trace affected callers, consumers, schemas, configuration and tests with `rg`; a diff alone is insufficient. Follow [local code access](../generic/local-code-access.md) for additional consumer repositories, pinning the contract/rollout-relevant revision. Default-branch HEAD alone does not prove compatibility; record the limitation.
+- Prioritize supported behavior, explicit new-feature contracts, auth/session boundaries, asynchronous state, completeness, empty/error paths, security and data loss. Validate suspicions with focused reproduction, realistic fixtures, source trace or measurements against actual selected fields and request/response contracts. Green CI does not disprove a defect.
+- Trace affected performance mechanisms: I/O, batching/concurrency, queries/indexes, rendering/refetches, blocking, cache use, work/memory bounds, retries/timeouts and fan-out. Distinguish measurements from estimates with scale and assumptions; never invent timings. Obvious serialized I/O needs no benchmark.
+- Compare repository guidance, nearby responsibilities, names, helpers and ownership. Ground maintainability suggestions in a concrete example or cost; extract meaningful responsibilities, not arbitrary fragments. Identify pre-existing debt against base and keep unrelated cleanup outside scope.
+- Deduplicate by root cause and current discussions/fixes. Assess human replies on threads this review started; propose follow-up or `resolve-ready`, never resolve. Respect recorded intended decisions unless new evidence reopens a defect, explaining the difference.
 
-CI does not gate this stage: review the available code now and report relevant CI context without waiting for green checks. Findings must establish an introduced failure or explicit contract violation with a concrete trigger, impact and evidence. A standalone maintainability or stylistic benefit is not a finding.
+## Five-pillar report
 
-## Review method
+Apply every relevant checklist and the report/required-change rules in [five-pillar review](../generic/review-pillars.md): description match, security, performance, design/data correctness, and test gaps. This reference defines coverage marks/ratio, pass versus unverified, blocking versus advisory, exact comment expectations and re-review behavior; do not duplicate its schema.
 
-- In the local clone from fetch (`~/repositories/mr-review/<repo-name>`, detached at head), compare base and head with `git diff <base_sha>...<head_sha>` and `git show <base_sha>:<path>`. Trace changed code into callers, consumers, response models, configuration and tests with `rg` (search guidance in [Local code access](../generic/local-code-access.md)); a diff alone is insufficient. When a caller/consumer lives in another repository, sync it into `~/repositories/mr-review/<other-repo>` per [Local code access](../generic/local-code-access.md) at the revision relevant to the supported contract or intended rollout, and record that association plus repo and SHA with the finding's evidence. If only default-branch HEAD is available, state that limitation; it alone does not establish compatibility with the reviewed change.
-- Prioritize broken supported behavior, compatibility/schema drift, auth/session boundaries, stale asynchronous results, pagination/completeness, empty/error paths, and introduced security or data-loss failures. For new functionality, use its explicit contract rather than inventing prior behavior.
-- Follow performance mechanisms affected by this change: per-item I/O, lost batching/concurrency/connection reuse, query/index changes, repeated rendering/refetches, blocking, cache behavior, unbounded work/memory, retry/timeout budgets and fan-out. Select relevant checks; do not perform a whole-repository audit.
-- Validate suspicions with a focused reproduction/test, source trace, or measured comparison. Check realistic fixtures against actual selected fields and request/response contracts; green CI alone does not disprove a defect.
-- Distinguish measured degradation from a static estimate. Explain the mechanism, supported input scale and assumptions; do not invent timings. Obvious serialized I/O need not wait for a benchmark.
-- Exclude naming, formatting, stylistic refactors, speculative architecture preferences, unrelated pre-existing defects and disagreement with approved product choices. Business behavior warrants a finding when it demonstrably breaks supported behavior or an explicit contract.
-- Check existing discussions and current fixes. Report one finding per root cause; do not repeat an already-addressed issue or manufacture a finding to fill a quota.
+For a material user, API or event outcome, use the [acceptance evidence guide](../generic/acceptance-evidence.md) to distinguish a code match, a test assertion and an observed result. Verify proof at each changed boundary. Reuse an existing request for missing or stale proof and test a demonstrated failure against the finding criteria.
 
-## Finding contract
+Run feasible relevant unit tests in the clone; record exact command/result or why unavailable. Do not commit, push, reset or mutate tracked product files to run tests. Required findings must include severity, tight `file:line@SHA`, trigger, baseline/new contract, demonstrated impact, evidence/counter-evidence, concrete fix and verification limits. A core/risky test-gap block instead identifies uncovered behavior, why it matters and a given/when/then test; no already-failing test is required. Keep uncertainty outside publishable findings. Optional nits name location, repository evidence, maintenance benefit and concrete change.
 
-For every actionable finding, provide severity, changed path and tight line anchor, trigger, baseline versus changed behavior (or new-feature contract), concrete user/operational impact, evidence and a scoped correction. Set priority by demonstrated impact and plausible exposure, not preference. Keep uncertain suspicions out of publishable findings and state material verification limits separately.
-
-`ready`: validated findings are complete; proceed to plan.
-With no actionable findings, still return `ready` and pass the reviewed SHA, coverage and limitations to plan. The plan records the no-action result; it does not manufacture a comment.
-`gaps`: missing or stale evidence; name exactly what fetch must retrieve.
-`handoff`: transient read failure with captured evidence retained.
-`blocked`: decision-critical evidence cannot be obtained safely.
+`done`: return the report for author-side or local-only review, or when no new hosted action remains. `ready`: proceed to plan for new hosted actions. Use explicit required-change, nit and evidence-request lists and exactly `no blocking issue found` or `blocking: <reason>`. Missing author proof proceeds as an evidence request. `gaps`: existing host data omitted from fetch; name it. `handoff`: transient read failure. `blocked`: decision-critical evidence cannot safely be obtained.
 
 ## Required response
 
 # Completed
-<reviewed base/head, complete findings ledger or No actionable findings., verification coverage and limitations>
+
+MR/base/head, five-pillar report, advisory verdict, checks with no issue, unverified checks, unit-test result/reason, distinct findings/nits/evidence requests, proof references and limitations.
 
 # Remaining
-<exact missing evidence/work, or None.>
+
+exact missing evidence/work, or None.

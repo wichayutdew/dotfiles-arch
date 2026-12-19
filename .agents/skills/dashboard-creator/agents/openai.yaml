@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dashboard Creator"
+  short_description: "Design Grafana dashboards or revise an accepted export"
+  default_prompt: "Use $dashboard-creator to design a Grafana dashboard or edit and verify my accepted export."

@@ -1,76 +1,41 @@
-# Stage: traffic-evidence
+# Traffic evidence
 
-Use the invoking request, requested scope and complete research/source evidence, inline or through readable full-content references.
+Use this only when traffic/load/capacity is relevant. Reuse valid captured measurements; execute missing or stale queries within authorized read-only access. Otherwise carry the draft forward unchanged with traffic marked not applicable. Missing optional telemetry/rendering is a limitation; decision-critical unavailable evidence is a factual blocker.
 
----
+## Choose and verify the source
 
-Capture or verify traffic/load/capacity evidence for the research draft. Do not write or publish to the destination(s).
+- Use Grafana for existing backend traffic and the available query interface for consumer exposure. Discover current tool schemas. Choose sources for the claim, not by ritual: code establishes emitters; executed aggregates establish observed volume; neither proves future demand.
+- Prefer exact consumers, routes and frontend elements. Keep proxy envelopes separate from component observations. Collect aggregates, never raw customer identifiers, wallet contents or sensitive payloads.
+- Query drafts, failures and error images are not executed traffic proof. Preserve queries, original results, source revisions, windows, filters, warnings and access limitations under the [provenance contract](../references/calculation-inputs.md#provenance).
 
-Input: `the invoking request`
-Approved scope: `the requested scope artifact and approval evidence`
-Draft and captured results: `{{last.summary}}`
+## Existing backend workload
 
-## Applicability and access
+1. Start from a relevant dashboard and inspect the actual datasource, panel queries, variables and instrumentation. Verify route, units, environment and region; include all relevant production deployments and separate mirror/test traffic where possible.
+2. Execute bounded queries through the supported datasource API. Record any documented permitted fallback; do not bypass access controls or claim a different tool executed it. Prefer a recent complete window, typically 24 hours, with minute buckets when affordable.
+3. Match semantics to instrumentation: cumulative counters need rate/increase; measurement histograms need the source's count/average/quantile semantics. Verify units from code/metadata rather than metric naming. Cardinality is not volume, and overlapping lookback counts cannot be summed as independent buckets.
+4. Normalize captured aggregates using `python3 scripts/investigation-tools.py calculate <input.json>` and the [traffic contract](../references/calculation-inputs.md#traffic). The command enforces aligned non-overlapping buckets, unit conversion, full-window averages, missing-data policy and combined peaks. Keep raw requested/returned timestamps and lookback in the evidence. Missing measurements remain unknown.
+5. Interpret the quantity precisely: route timers count executions, not unique users; an exception-success tag may differ from business success. Duration and cache hits do not establish read-after-write freshness.
 
-- When traffic/load/capacity is outside scope, return ready with an explicit not-applicable result and the complete draft unchanged. Do not run queries or add a gate.
-- Otherwise use the available authorized observability or analytics sources: a metrics/logs API, dashboard, database, exported aggregate dataset, or suitable connector. Discover actual capabilities, schema and permissions; no particular vendor or internal service is required.
-- Reuse valid captured results with provenance. Execute only missing/stale measurements. Missing optional telemetry/rendering is a limitation; decision-critical unavailable evidence is a factual blocker, not a fabricated observation.
-- Run bounded read-only aggregate queries. Respect resource guards; narrow a failed query rather than repeatedly retrying an expensive scan. Do not export raw customer identifiers or sensitive event payloads.
+### Graph proof
 
-## Backend workload
+Generate links only from verified dashboard/panel/datasource identities, queries, windows and variable values; a display label such as `All` may differ from its serialized value. Inspect returned images: an error image remains a failed render even when the tool reports success.
 
-1. Locate existing instrumentation and verify datasource, metric type, units, route, environments/regions and customer versus test/mirror traffic. Code identifies the emitter; executed aggregates establish volume. Do not invent a metric for a proposed endpoint.
-2. Use aggregation appropriate to the source: rates/increases for cumulative counters, supported count/average/quantile semantics for histograms, or verified log/event counts. Time-series cardinality is not request volume.
-3. Query a bounded complete window and record requested/returned timestamps, timezone, interval, lookback and warnings. Cover relevant deployments without cherry-picking a low-volume environment.
-4. Use non-overlapping buckets for totals. Average rate uses the full declared window in seconds, not only nonempty buckets. Missing telemetry is not measured zero.
-5. Compute combined peaks by summing aligned buckets before taking the maximum; never sum independent maxima.
-6. Name what was counted. Route executions are not unique users, transport success need not equal business success, and response duration/cache hits do not prove freshness.
+Check read, render and write capabilities separately. Create a dashboard only with authorization and supported write access, then read it back. Otherwise preserve the limitation and label local charts/importable dashboards local/unpublished. Never invent links, successful renders or missing instrumentation.
 
 ## Consumer exposure
 
-1. Trace the relevant feature, analytics definition and actual emitter. Verify exact event/element, action, platform/variant, rollout gates and repeated emission behavior. A DOM label is not necessarily an analytics event identity.
-2. Discover the actual dataset/schema, partition/timestamp fields and stored values before writing SQL or filters. Begin with a narrow completed partition/window.
-3. Execute aggregates for the intended exposure action. Separate clicks, visits and child impressions unless the model explicitly includes them. Do not relabel repeated events as unique users.
-4. Aggregate in the data source; align time buckets before calculating combined peak. Check join cardinality so dimension joins do not multiply events.
-5. Empty results mean no matching rows in that source/window/filter. Check deployment, instrumentation and gating before concluding there is no usage.
+1. Trace the feature/tracker mapping and actual frontend emitter: element, action (`seen`, reveal, click, visit), platform, variant, gates and repetition. DOM component names and similarly named elements are not equivalent analytics identities.
+2. Verify the current table/schema, partitions, timestamp, action/element, platform/variant and certification fields. Start with one completed partition and source-verified elements; inspect stored values before filtering. Variants may normalize, and native platforms may need an emitter-verified field to split a common `mobile` value.
+3. Execute bounded warehouse aggregates for the correct exposure action. Exclude unrelated clicks/header/card events unless in the model. Verify brand/platform/certification filters and prevent joins from multiplying events. Preserve repeated exposures as such; do not relabel them unique users or deduplicated renders.
+4. Aggregate into comparable time buckets. Use the calculator for total/average/combined peak; separate deployment/platform/variant rows as needed. On resource guards, keep the failure and narrow the query rather than retrying the same broad scan. Do not describe a partial interval as a complete longer window.
+5. An empty query establishes only no matching rows for its source/window/filter. Check emitter action, deployment, gates and instrumentation; missing future-consumer telemetry is unknown demand, not zero users.
 
-## Conditional load model
+## Conditional forecasts and report proof
 
-- Keep observed backend requests, exposure events and modeled extra requests distinct.
-- State reads per fetch/render, eligibility, experiment allocation, rollout expansion, caching, batching, refetches and retries. Fetch-before-visibility and repeated visibility can break a one-event/one-request assumption.
-- Do not multiply one batch read by its number of returned items. Request-local deduplication does not establish cross-service deduplication.
-- Keep future consumers and missing telemetry as explicit budgets/unknowns. Do not invent audience percentages, demand series or capacity headroom.
-- State whether backend and analytics windows/timezones align. Independent averages do not prove a jointly observed peak or available capacity.
+Keep observed backend requests, frontend exposures and modeled demand distinct. Verify eligible population, current allocation versus full rollout, effective calls per action, batching, caching, retries and refetch behavior before [capacity/storage calculations](../references/calculation-inputs.md#capacity). Fetch-before-visibility and repeated `seen` events can break a one-call-per-exposure assumption. Batch reads are not multiplied by card count; request-local deduplication does not cross independent consumers.
 
-## Visual proof
+Compare backend and analytics windows/timezones explicitly. Separate averages may support scenarios without establishing a jointly observed peak or available capacity. Missing throughput, future consumers and downstream proxies remain named measurements/budgets/unknowns. Every recommendation still needs a magnitude and timing or the measurement that closes the gap.
 
-- Generate links only from verified resource identities, queries, variables and time ranges. A returned image may be an error page; inspect its content.
-- Verify read, render and create/write access separately. Readable metadata does not grant mutation authority.
-- Create/update a dashboard only within explicitly approved publication authority and available write access; read it back before claiming success.
-- Label local charts and importable drafts as local/unpublished. Missing instrumentation stays a gap, not a fabricated zero curve.
+Put an understandable result, units, filters, window, derivation and source/query reference beside each numeric claim. Retain complete aggregates and the calculator input/output with the draft, and use the [report evidence manifest](../references/calculation-inputs.md#report-check) to check required provenance fields. A detached artifact or screenshot alone is insufficient. Verify graph/publication status and distinguish measured, derived, modeled, unavailable and failed results.
 
-## Required proof record
-
-For each numeric claim, retain:
-- Status: measured, derived, modeled, unavailable or failed; quantity, units and meaning.
-- Identity: instrumentation/emitter revision and datasource or dataset.
-- Selection: exact route/event/action, environments, platforms, variants and other filters.
-- Window: start/end, timezone/partitions, step/lookback and requested versus returned coverage.
-- Execution: exact query or export operation, original aggregate result, warnings/errors and missing-data handling.
-- Derivation: total, average denominator, aligned-bucket peak, model multipliers and assumptions.
-- Visual: verified link/graph and window, or explicit local/unpublished/unavailable status.
-
-Put the result and key filters/derivation beside the claim. Preserve complete raw aggregates in an approved evidence artifact/reference; a detached screenshot or link alone is insufficient.
-
-`ready`: complete draft and measured/modelled proof reconciled, or not-applicable result with unchanged complete draft.
-`refresh`: evidence materially changes the investigation; update the working plan and research/report draft before the next user review.
-`handoff`: transient evidence work remains; retain captured results and exact remaining queries.
-`blocked`: decision-critical evidence/access/authority cannot be obtained safely.
-
-## Required response
-
-# Completed
-<complete reconciled draft/reference, applicability, proof records, source/query/results, derivations, visual status and limitations>
-
-# Remaining
-<exact remaining evidence work, or None.>
+Return the complete reconciled draft with applicability, proof, assumptions and gaps. Continue to validation when ready; retain complete partial evidence on handoff, and report an exact factual blocker when required access/evidence is unavailable. Never replace the draft with a tool-activity summary.

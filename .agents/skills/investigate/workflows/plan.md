@@ -1,7 +1,5 @@
-# Plan the investigation
+# Plan a separately requested investigation
 
-After intake, prepare and save `<workspace.root>/investigation-plan.md`, recording its absolute path in `.task-context.json`. Prepare this concise working plan using the [investigation plan template](../generic/plan-template.md). Ground it in the request, selected report format, current canonical report, sources, and latest user feedback.
+Use the [plan template](../generic/plan-template.md) when the user or repository requires a distinct plan or approval. Save the requested outline as `investigation-plan.md` and checkpoint its path. Reuse the scope, selected report and source references from intake. Seek approval only when required, then continue to [research](research.md).
 
-Outline the questions, scope, evidence gathering, and report approach before research/drafting. A general question need not involve repositories, implementation, rollout, or telemetry. Keep material unknowns explicit and continue independent work while clarifying them.
-
-Planning is always a workflow step, but it does not add a separate upfront user approval gate unless explicit user/AGENTS instructions require one; otherwise continue to research, validation, and the report-review loop. Revise the plan when feedback changes the questions or evidence required. Report acceptance and any hosted-write authorization remain separate from planning.
+For other reports, keep the working questions, evidence gaps and next checks in the canonical report or task record while researching.

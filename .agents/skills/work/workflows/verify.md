@@ -1,31 +1,31 @@
 # Stage: verify
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+Independently verify the combined implementation against the approved request, criteria and feedback. Keep product code read-only; return code/fixture/test gaps to implementation.
 
----
+Check every changed repository's identity, head and dirty baseline and confirm reference repositories remain pinned/unchanged. Each hunk must serve a criterion or necessary verification/refactor. Reconcile all tasks/workers and ownership, inspect shared interfaces/callers and reject added code comments. Match the recorded check results to the combined tree, inputs, environment and dependency revisions. For reused proof, open the capture and compare its immutable artifact version or digest with the observed run. A replaced, inaccessible or differently scoped capture reopens that criterion, even at the same SHA. Run missing or invalidated checks, including shared-contract checks, and serialize conflicting resources. Do not impose blanket TDD, duplicate coverage or a new per-task gate.
 
-Independently check the implementation against the approved goal and acceptance criteria. Read-only.
+For stacks, verify target ancestry and each feature's target-relative diff/checks, then the repository tips and combined journey at exact producer/consumer revisions. Story evidence stays scoped to that story and its blockers. Epic evidence covers every child, criterion and applicable launch prerequisite. Record deployment/release/flag/experiment state only from the relevant environment; code or CI readiness alone cannot establish it.
 
-Request: `the invoking request`
-Approved plan: `the approved plan artifact from this run`
-Feedback: `approval feedback from this run`
-Ledger: `{{last.summary}}`
+## Real-entry-point evidence
 
-Run the approved reviewer/check commands in `repositories[0].cwd` and confirm its status versus dirty baseline, that every `role: reference` clone is unchanged, and each acceptance criterion. Reuse valid results for the same code/environment; broaden or repeat checks when changes, failures or unresolved concerns justify it. Confirm commit title only when commits are authorized. Verify actual job results against the current change; a command being started, tests being written, or a worker saying “done” is not evidence of a pass. Include any required checks missing from the planned command list. Reduced broad regression scope does not waive verification of the changed work.
+Exercise every changed behavior through its real entry point using [feature proof](../references/feature-proof.md): happy path and 1–2 relevant edge cases. Record revision including uncommitted changes, environment/setup, scenario/inputs, expected/actual outcome, status and sanitized evidence in `.artifacts/`. Use screenshots/recordings for visible behavior and request/response, command-output or data captures for nonvisual behavior. Compare with existing behavior using equivalent inputs when compatibility or regression is part of the claim. Tests/mocks/CI alone do not replace this run. Docs/config without a runnable feature use an observed workflow/example walkthrough with captured results.
 
-Verify the prerequisites and affected interfaces/consumers needed for each requested outcome at the relevant revisions and conditions. Tie every check to the actual artifact and environment observed. Distinguish completed, pending, failed, unverified and waived checks; report an unresolved prerequisite as a limitation or blocker according to its effect on the outcome. Examine only affected contracts, without expanding the task.
+- API changes: verify query/request variables, selected fields, DTOs and realistic fixtures; run applicable request collections. Missing/stale collections return to implementation.
+- UI changes: exercise the flow with controlled dependencies, including relevant empty, cancellation, error and stale-result cases. For file-producing flows, inspect the saved bytes, counts and format and state any browser limits.
+- For an active experiment, confirm each effective branch at the consuming layer under matched inputs. When retiring the experiment, verify the approved winning behavior at each former consumer with the gate absent.
 
-Check the final combined tree against the approved task table. Confirm every task is complete, all implementation workers have returned and been reconciled, changed paths respect ownership, and shared-file/interface integration is correct. Worker passes alone do not establish combined correctness: run the planned integration/shared-contract checks and rerun checks invalidated by later edits. Serialize checks with conflicting mutable resources. Reuse still-valid task evidence rather than rerunning everything by default. Apply the approved selective testing approach; do not impose blanket TDD or a serial per-task review gate during verification.
+For shared, asynchronous or instrumented flows, [trace one journey across its consumers](../references/feature-proof.md#verify-one-journey-across-its-consumers). For configuration, jobs or shared artifacts, [verify the operation and its delivered output](../references/operational-artifacts.md).
 
-For changed API contracts, check parity of request/query variables, selected fields, DTOs and realistic fixtures, and run executable request collections when applicable. Return gaps to implementation for missing/stale collections, fixtures or code; do not edit them during verification. For changed UI behavior, exercise the affected flow in a browser with controlled dependencies. For download/save changes, inspect the actual file bytes, row/content counts and format rather than trusting the extension or serialization unit tests. Cover relevant empty, cancellation, error and stale-result paths. State native-dialog or browser limits precisely.
+Assert behavior at its appropriate layer without test-only production counters/hidden state. Respect repository layout/commands and explicit reduced-scope waivers. A started command, written test, worker claim or ignored/unrun check is not a pass.
 
-Assert the behavior at its test layer: visible UI in component/browser checks, data/logic in unit/integration checks. Avoid test-only production counters or hidden state. Ignored/unrun tests are not passing coverage. Respect explicit reduced-scope waivers and repository test layout/commands.
+Carry current evidence to publication. Distinguish passed, failed, pending, unverified and waived checks and affected prerequisites. If the real entry point cannot run, state the missing prerequisite and available results, then block MR delivery until the required observation is possible. A waiver is a limitation, never passing proof. Infrastructure failures require actual evidence, not an assumption that they are unrelated.
 
-Before publication, confirm the relevant local checks passed. The publish stage owns post-push CI waiting and readback: it must inspect the pipeline for the published commit, including required downstream jobs, before reporting delivery complete. A previous commit's green pipeline is not current evidence. For merged-result pipelines, verify the current source association and record both source and synthetic merge-result SHAs. Record the tested commit, pipeline/job links, and final statuses; do not claim a pending, skipped required, canceled, failing, or unavailable check passed. Explicit user waivers remain stated limitations, never green results.
+Complete intake’s standards record against the actual diff, sibling pattern and checks. For implementation or test changes, run `python3 scripts/repo_standards.py check --record <record.json>` here, when the pre-MR evidence exists.
 
-Return code or test failures through the implementation and verification loop. Report infrastructure failures with their actual job evidence; do not assume they are unrelated to the change. Keep waiting/running CI distinct from completed verification, and report unavailable access as a factual blocker.
+Publish owns post-push CI for the current source, including required downstream jobs and verified synthetic-merge provenance. Old-source success, skipped required/canceled/pending/unavailable jobs are not passes. Local-only/no-commit contracts need no push or CI.
 
-`ready`: acceptance criteria and required local checks pass; proceed to publication. A publication contract is complete only after current-source required CI passes or an explicit waiver is reported. Local-only/no-commit contracts finish with verified local evidence and do not require a push or CI.
-`gaps`: return to implement with the exact failed or missing check.
-`handoff`: local checks are still running or a transient read-only failure prevents confirmation; resume verification without claiming completion. Post-push CI handoffs belong to publish.
-`blocked`: corrupted workspace or required verification evidence cannot be accessed or obtained safely.
+`done`: the local-only contract is fulfilled. Return the scoped changes, observed results, limitations and checkpoint here.
+`ready`: the verified changes have authorized publication actions. Carry current evidence to publish.
+`gaps`: failed or missing/stale required checks; return to implement.
+`handoff`: local checks run or a transient read prevents confirmation; retain exact work.
+`blocked`: corrupt workspace or required verification cannot safely be obtained.

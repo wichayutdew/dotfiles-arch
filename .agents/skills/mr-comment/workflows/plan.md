@@ -1,39 +1,48 @@
 # Stage: plan
 
-Build the plan with this skill’s [plan template](../generic/plan-template.md). The template defines the artifact structure; this prompt defines how to produce it.
+Read-only: reconcile current feedback with bound code, replies, checkpoint and user intent, then fill the [complete plan](../generic/plan-template.md). Preserve recovered paths/progress and prior publication IDs. Use prior gate feedback to revise this same artifact.
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+## Judge and scope
 
----
+Use the [note-by-note feedback procedure](../generic/feedback-lifecycle.md#track-the-claim-and-the-reply-separately) to distinguish the underlying defect from its proposed remedy. Record supporting and contrary evidence and an `implement`, `decline` or `already-addressed` verdict for each actionable note in the plan template. A demonstrated regression matters even if omitted from the description. Decline requested source/test comments and assess the underlying defect. Reuse confirmed replies only after checking their continued applicability.
 
-Validate the current feedback against the bound code and explicit user intent. Read-only.
+Compare a maintainability nit with a representative repository implementation. Keep supported nits optional. For a failed required job, [triage the first failing command](../generic/feedback-lifecycle.md#triage-a-failed-required-check) and record CI or conflict work under its own identity.
 
-Input: `the invoking request`
-Evidence: `{{last.summary}}`
-Prior artifact/feedback: `{{gate.artifact}}` / `{{gate.feedback}}`
+Missing test proof is actionable evidence work even with no edit. Check for an accessible current result first; otherwise plan scenario, revision, check and authorized destination in `publication.evidence`. Prefer existing test sections/managed regions. An unpublished review action uses a local handoff and no hosted reply without a real parent.
 
-Reconcile all relevant comments with current code, replies and the checkpoint. Distinguish new/changed or reopened feedback from already-addressed feedback. An older unresolved thread with a confirmed adequate reply needs no identical reply; new follow-up text still needs assessment.
+## Proposed patch
 
-For each comment record identity/anchor, evidence, and an `implement`, `decline`, or `already-addressed` verdict. Validate suggestions rather than accepting them blindly. Record applicable repository guidance and existing candidate paths/symbols: fit or gap, reuse/extension/new-code decision, and owning responsibility. Keep fixes within approved scope.
+A code-changing plan links a unified diff saved under the task root `.artifacts/` before the plan is reviewed. Include the source and base SHA, repository-relative paths, `@@` ranges and `+/-` changes. Mark the patch proposed and not applied. Record its digest and refresh that digest when the proposal changes. Flag incomplete or unvalidated sections. Creating the patch does not mean the change was compiled or tested. A reply/evidence-only plan records `codeChanging: false` and `exemption: no-code`. Link the pinned evidence in place of a proposed diff.
 
-For each actionable implement/decline verdict, provide one exact response and one `publication.replies` entry with its native discussion/comment ID and reply type. Inline feedback uses its existing discussion; a general comment uses the host's general-comment capability. Already-addressed/no-action entries have evidence but no new reply. An implement reply may claim only checks that delivery will actually confirm.
+Writing the patch is read-only toward the bound checkout: it must not modify the checkout, the index or the remote MR. The chat review leads with architecture, behavior, tradeoffs, verification and the decision, and links this evidence. Show the `+/-` diff in chat only when the reviewer asks for line changes.
 
-Group related fixes into coherent tasks. For each changing group, record dependencies, prerequisites with verified readiness or remaining assumptions, affected interfaces/consumers, owned paths and proportionate checks with rationale. Run independent ready groups concurrently when file ownership and check resources do not conflict; the parent owns integration and Git/index operations. Preserve an active task’s working context and approved progress when incorporating these verdicts.
+```bash
+python3 scripts/plan_evidence.py check --plan <record.json>
+```
 
-For code changes, list scoped paths, local worker/check commands, required CI and one imperative Conventional Commit `publication.commitSubject`, source branch and non-force push action. Honor explicit local-only/no-commit restrictions by disabling those delivery actions. Include all implementation, validation and publication choices in the complete approval artifact; feedback revises that artifact at the same gate.
+## Affected surfaces
 
-A newer head requires revalidation; a changed verdict, scope or publication action requires approval of the revised artifact. Retain existing approval when that artifact and its assumptions remain valid. New comments are a separate delta, never implicit authority to expand an approved plan.
+Before editing, verifying, or describing a change to shared code, trace its production callers and list every endpoint entry point and functional fixture group. Record one row per discovered caller with the endpoint, reachability, source of the input or decision (`input_source`, e.g. the callback operation ID from the request), expected call condition, fixture evidence, and assertion status `verified`, `no_fixture`, `intentionally_excluded`, or `gap`. Existing pricing records can use `pricing_source`. From this skill's root:
 
-`ready`: actionable verdicts and exact delivery contract are ready for the approval gate.
-`done`: no actionable delta; report evidence locally without an empty approval/publication cycle. For an externally merged/closed review, report completed and undelivered actions without reopening code delivery.
-`gaps`: incomplete/stale host evidence; return to fetch.
-`handoff`: transient read failure.
-`blocked`: actionable feedback has no safe identity, access or authorized reply capability.
+```bash
+python3 scripts/surface_inventory.py check --record <inventory.json>
+python3 scripts/surface_inventory.py check-scope --record <scope.json>
+```
 
-## Required response
+`check-scope` flags a selected-case assertion when the requirement is every non-skipped fixture-bearing case. Use the generic fixture-presence rule and list the no-fixture exceptions. A narrative or diagram that names one endpoint while other reachable callers exist fails `check` until those callers appear or are `intentionally_excluded` with code evidence. A passing suite does not establish coverage. Keep reachability separate from call-assertion coverage: a reachable endpoint with no fixture is `no_fixture`, not verified.
 
-# Completed
-<comment/verdict ledger, exact scoped changes/checks/replies, publication contract, approval identity or no-action rationale>
+## Actions and approval
 
-# Remaining
-<exact decisions/work, or None.>
+Group fixes by dependencies, verified prerequisites/remaining assumptions, affected consumers, owned paths and proportionate checks. Preserve active work. Scope each repository by its actual role: approved `primary`/`editable` paths may change, `reference` stays read-only. Added repositories require requirement/review identity and scope approval. Never create unrelated review branches. Source-branch write authority must be established; reviewer assignment alone is insufficient.
+
+Use the template's execution appendix for local commands, per-repository Conventional Commit subject, verified source origin/existing branch, authorized non-force push and required CI. Honor local-only/no-commit restrictions. Recovery must name exact inherited resources; standalone preparation stays under the registered root. Resolve identity/collision decisions before approval; do not offer a second root as routine recovery.
+
+Draft one brief decisive reply per actionable hosted implement/decline verdict, none for already-addressed entries. Keep one sentence when practical, and two when the reason and the action both need to be visible. A required request pairs the reason with "please". An optional suggestion uses wording such as "Could we ...?" and stays optional. A completed fix names the action and the evidence. Do not use a bare imperative, filler, or a verification claim that does not cite the check. For those three intents, check `python3 scripts/reply_tone.py --intent <required-request|optional-suggestion|completed-fix> --text <reply.txt>`. A pure decline cites its reason and counter-evidence. Preserve the exact text for approval. Preserve native parent/type and canonical review identity under [reply delivery](../generic/reply-delivery.md). Claims across repositories depend on every required delivery/check. Only for actual hosted replies, build `actions.json`, run `python3 scripts/publish_replies.py <actions.json>` read-only, and include exact final bodies, returned digest and stable journal path in the artifact. All preparation, validation, fixes and publication choices belong in this single approval gate.
+
+Present acceptance criteria, useful flow, interpretation/recommendations, exact replies and material uncertainty per [conversation approval](../generic/approval-review.md). Incorporate corrections before approval. Revalidate newer heads; retain valid approval, but changed verdict/scope/actions need revised approval. New feedback is a separate delta, not implicit expanded authority.
+
+After approval, route by what remains. Code changes go to implement. An unobserved scenario goes to implement for evidence collection and then verify. For a reply or decline supported by [current proof of the published behavior](../generic/feedback-lifecycle.md#reuse-a-prior-observation), carry the approved action directly to deliver for live identity, parent and readback checks. A local-only explanation can finish with the verified rationale.
+
+`ready`: actionable plan/exact delivery ready for approval. `done`: no actionable delta or active delivery; report locally or monitor if babysitting, with no empty approval cycle. Retire obsolete closed/merged entries individually. `gaps`: stale/incomplete host evidence. `handoff`: transient read failure. `blocked`: unsafe identity, access or reply capability.
+
+Checkpoint the versioned verdict/action ledger and applicable approval or no-action rationale.

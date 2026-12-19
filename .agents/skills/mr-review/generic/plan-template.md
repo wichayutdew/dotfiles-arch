@@ -1,15 +1,19 @@
-# Review plan
+# Review publication plan
 
-Lead with the verdict or finding count. Use a compact findings table and short evidence bullets; keep exact proposed comments in the publication table. Add Mermaid only when a flow is needed to explain a finding. Preserve all finding evidence, anchors and publication fields.
+Use this section of the findings artifact when proposing hosted actions. Present the verdict, affected criteria, decisions and exact comments in the conversation. Link the supporting details.
 
-## Reviews
-<Reviewed base/head, applicable consumer revisions/conditions, source coverage and limitations. For each finding: severity, path/line, trigger, baseline or explicit contract, impact, evidence with artifact/revision/environment checked, verification limits, and exact proposed comment. Or: No actionable findings.>
+## Reviewed result
 
-## Publication contract
-<Host/project/review identity, expected head, GitLab diff refs when applicable, and concrete actions.json path. Or: None, with the no-action rationale.>
+Identify the review URL, base and head. Reuse the completed [five-pillar report](review-pillars.md) and criterion-to-evidence map in place, or link their pinned versions. Show the five results, advisory verdict, blocking findings, outstanding proof and material limits. Include a flow diagram when it resolves an ambiguity.
 
-| id | type | path:line | body | marker |
-| --- | --- | --- | --- | --- |
-| <action-id> | <comment-type> | <anchor> | <exact-comment> | <stable-marker> |
+## Proposed actions
 
-<Read-only publication dry-run ledger when actions are planned; unresolved publication decisions and required authorizations.>
+| Action and destination | Exact body and marker | Evidence and decision |
+| --- | --- | --- |
+| Inline, with path, side and line at the reviewed revision, or review-level with reason | Exact proposed comment | Finding or missing scenario and why this action follows |
+
+Include the relevant thread IDs and human decisions. Link an existing evidence request when it covers the same scenario. Keep already-confirmed actions in the ledger.
+
+## Publication record
+
+Bind the action file to the host, project, review, source and target identities and revisions. Record the final preview, digest and journal path, the artifact version presented for approval, the human decision and any unconfirmed actions. On publication, read back each approved action on that same review.

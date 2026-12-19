@@ -1,33 +1,31 @@
 # Stage: fetch
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+Read-only host intake for one review. Use the invoking request and [host CLI](../generic/host-cli.md):
 
----
+```bash
+bash scripts/fetch-mr.sh <url> <review-artifacts>/fetch
+```
 
-Fetch one GitHub PR or GitLab MR. Read-only on the host. Use the `glab`/`gh` CLI per [Host CLI](../generic/host-cli.md); code comes from the local clone, never from remote code search.
+Reuse a stable, clean checkout when its verified origin, base object and HEAD match the fetched review. Otherwise run `bash scripts/repo-sync.sh <index.cloneUrl> <review-sources> <index.headSha> --mr <iid>` (use `--pr <n>` for GitHub). Use an isolated checkout if concurrent edits or tests can change the tree. Follow [local code access](../generic/local-code-access.md); code comes from the local clone, not remote search. `cloneUrl` targets native review refs; preserve the separate fork source identity. Record clone `{dir, sha}` and base SHA (GitHub: `git merge-base <baseBranchSha> <headSha>`).
 
-Input: `the invoking request`
+The bundle/index preserves complete native metadata, diff, discussion and paginated checks with revision/digest validation. Read the full title, description, associated requirements and discussion results; retrieve linked evidence and record inaccessible attachments. Preserve source wording, IDs, order, authors, timestamps and URLs.
 
-Run `bash scripts/fetch-mr.sh <url> <run-dir>/fetch`. It writes metadata, commits, diffs, raw `diff.patch`, discussions/review comments, reviews and pipelines/checks to files and prints `index.json` (identity, state, diff refs/head SHA, files with a `generated` flag, unresolved discussion IDs). Use MCP only if `glab`/`gh` is missing or unauthenticated, and record why.
+Resolve associated stories from MR metadata, the description, the branch and the commits. Confirm the association, then fetch the full current story description and the dedicated acceptance criteria with the tracker integration that owns the link. Save the complete source, URL and update timestamp. An acceptance criterion that is also embedded in the description is kept once. Missing access is unverified, not a requirements pass. Do not invent intent or rewrite the tracker. For a standalone MR without an associated tracker, state that boundary and review its stated claims. Skip tracker-specific validation. CI supplies context. For associated tracker requirements run the following check.
 
-Capture pipeline/check status once without polling or waiting for completion. A pending, failed, or unavailable pipeline does not block fetching the diff or continuing the review; record it as context.
+```bash
+python3 scripts/requirement_trace.py check --record <trace.json>
+```
 
-You are a ground-truth retriever for the reviewer. Return complete host-native evidence in source order: canonical identity, branches, target/base/head SHAs, description, commits, files, diff, checks, existing review state, reviews, and comments. Preserve original wording, identifiers, authors, timestamps, URLs, and supported formatting. Include only factual retrieval metadata or explicit source omissions.
+Return source evidence without rewriting, classification, risk assessment or recommendations. Keep full-content references; truncated previews are insufficient.
 
-The script paginates every diff/discussion page; record explicit omissions. Then prepare the local clone per [Local code access](../generic/local-code-access.md): `bash scripts/repo-sync.sh <index.cloneUrl> ~/repositories/mr-review <index.headSha> --mr <iid>` (GitHub: `--pr <n>`). Record its `{dir, sha}` and the base SHA (GitHub: `git -C <dir> merge-base <baseBranchSha> <headSha>`). A truncated preview is not a complete diff. Store large raw evidence through the full-content reference contract instead of repeatedly copying it.
+`ready`: complete evidence. `handoff`: transient retrieval remains, without user input. `blocked`: invalid identity/host or decision-critical evidence remains unavailable; state the limitation without silently omitting it or waiting for input.
 
-Do not summarize, shorten, reword, classify, identify bugs, assess risk, infer conclusions, or recommend review actions. Return `blocked` rather than silently omitting required evidence.
-
-`ready`: complete evidence.
-`handoff`: transient read-only host retrieval work remains and requires no user input.
-`blocked`: bad URL, unsupported host, decision-critical evidence unavailable after retrieval attempts prevents a safe review. Report the exact factual limitation in `remaining`; do not ask a question or wait for input.
-
-
-## Required ready response
-Put `index.json`, the evidence directory path and the local clone `{dir, sha}` in `Completed`; the files are the verbatim evidence (identity, branches, SHAs, description, commits, files/diff, checks, reviews, comments). Tool activity is not evidence.
+## Required response
 
 # Completed
-<complete fetched review evidence>
+
+index/bundle paths, clone `{dir, sha}`, base and full-source references. Tool activity alone is not evidence.
 
 # Remaining
-- None.
+
+exact retrieval work/limitation, or None.

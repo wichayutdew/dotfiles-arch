@@ -1,223 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "caveman": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman/SKILL.md",
-      "skillFolderHash": "b314dd99b2b8723aae2de5a22079914567f2e58f",
-      "installedAt": "2026-08-21T18:31:12.191Z",
-      "updatedAt": "2026-10-09T15:01:57.706Z"
-    },
-    "brainstorming": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/brainstorming/SKILL.md",
-      "skillFolderHash": "3d8a23691e919f5acfd31d45f76bdc168d24ca1b",
-      "installedAt": "2026-08-21T18:33:12.269Z",
-      "updatedAt": "2026-10-31T05:40:50.008Z"
-    },
-    "dispatching-parallel-agents": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
-      "skillFolderHash": "15697cb0726c26a66bff737494e8b5266667ba0c",
-      "installedAt": "2026-08-21T18:33:12.276Z",
-      "updatedAt": "2026-08-21T18:33:12.276Z"
-    },
-    "executing-plans": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/executing-plans/SKILL.md",
-      "skillFolderHash": "1374506e051a95c35f04654ebde9c5d845d7c7cb",
-      "installedAt": "2026-08-21T18:33:12.280Z",
-      "updatedAt": "2026-10-31T05:40:52.633Z"
-    },
-    "finishing-a-development-branch": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/finishing-a-development-branch/SKILL.md",
-      "skillFolderHash": "3b1205aa5038c71946077dd63b9e71b447729e70",
-      "installedAt": "2026-08-21T18:33:12.285Z",
-      "updatedAt": "2026-08-21T18:33:12.285Z"
-    },
-    "receiving-code-review": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/receiving-code-review/SKILL.md",
-      "skillFolderHash": "b5e154fc3ec7a6a0b1e710eebacc2168620cc428",
-      "installedAt": "2026-08-21T18:33:12.290Z",
-      "updatedAt": "2026-08-21T18:33:12.290Z"
-    },
-    "requesting-code-review": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/requesting-code-review/SKILL.md",
-      "skillFolderHash": "f4a6749898702895ea4fd57c7f186cf43205b99a",
-      "installedAt": "2026-08-21T18:33:12.296Z",
-      "updatedAt": "2026-10-10T09:14:43.011Z"
-    },
-    "subagent-driven-development": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/subagent-driven-development/SKILL.md",
-      "skillFolderHash": "98c875856cf40765616a4565f09b437f0c58992b",
-      "installedAt": "2026-08-21T18:33:12.301Z",
-      "updatedAt": "2026-10-31T05:40:57.122Z"
-    },
-    "systematic-debugging": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/systematic-debugging/SKILL.md",
-      "skillFolderHash": "108961c080a6837ad8a188a553e593cc5e6df62d",
-      "installedAt": "2026-08-21T18:33:12.307Z",
-      "updatedAt": "2026-10-10T09:14:48.186Z"
-    },
-    "test-driven-development": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/test-driven-development/SKILL.md",
-      "skillFolderHash": "847144cf0824095922c0d4875648b9fa74877e1a",
-      "installedAt": "2026-08-21T18:33:12.314Z",
-      "updatedAt": "2026-09-21T14:32:41.380Z"
-    },
-    "using-git-worktrees": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/using-git-worktrees/SKILL.md",
-      "skillFolderHash": "d2b8357b922667a091bfe967840abf5ae84ce99c",
-      "installedAt": "2026-08-21T18:33:12.320Z",
-      "updatedAt": "2026-08-21T18:33:12.320Z"
-    },
-    "using-superpowers": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/using-superpowers/SKILL.md",
-      "skillFolderHash": "4c777432715fe58984d212a36aedc6a18472e512",
-      "installedAt": "2026-08-21T18:33:12.326Z",
-      "updatedAt": "2026-09-21T14:32:43.704Z"
-    },
-    "verification-before-completion": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/verification-before-completion/SKILL.md",
-      "skillFolderHash": "a4cb0b69aaefeab540947a7f1642bdaad810e37a",
-      "installedAt": "2026-08-21T18:33:12.332Z",
-      "updatedAt": "2026-08-21T18:33:12.332Z"
-    },
-    "writing-plans": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/writing-plans/SKILL.md",
-      "skillFolderHash": "cc97fa00eb2ccd4f283e34eb2ba06a48e1e679f7",
-      "installedAt": "2026-08-21T18:33:12.340Z",
-      "updatedAt": "2026-10-09T15:02:05.721Z"
-    },
-    "writing-skills": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/writing-skills/SKILL.md",
-      "skillFolderHash": "660ede63b84ce5d07ef28cccc2973165e2ca06e2",
-      "installedAt": "2026-08-21T18:33:12.347Z",
-      "updatedAt": "2026-10-31T05:41:00.126Z"
-    },
-    "ponytail-review": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/dietrichgebert/ponytail.git",
-      "skillPath": "skills/ponytail-review/SKILL.md",
-      "skillFolderHash": "8ad8430c42a6f8cd18758dddb70cfee399725de6",
-      "installedAt": "2026-08-21T18:43:58.266Z",
-      "updatedAt": "2026-10-09T15:02:11.451Z"
-    },
-    "ponytail-audit": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/dietrichgebert/ponytail.git",
-      "skillPath": "skills/ponytail-audit/SKILL.md",
-      "skillFolderHash": "0c1468092a2b011b7acd369becea098f0c17f1c0",
-      "installedAt": "2026-08-21T18:43:58.283Z",
-      "updatedAt": "2026-10-09T15:02:15.668Z"
-    },
-    "caveman-commit": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-commit/SKILL.md",
-      "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
-      "installedAt": "2026-08-21T18:45:39.164Z",
-      "updatedAt": "2026-09-21T14:32:20.810Z"
-    },
-    "caveman-compress": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-compress/SKILL.md",
-      "skillFolderHash": "e1cfe848bfbd120ceb42b2253542fce34a3e5a77",
-      "installedAt": "2026-08-21T18:45:39.190Z",
-      "updatedAt": "2026-10-31T05:40:47.513Z"
-    },
-    "caveman-review": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-review/SKILL.md",
-      "skillFolderHash": "515d07fbd383fb9a15ad94647d133f681dc56197",
-      "installedAt": "2026-08-21T18:45:39.208Z",
-      "updatedAt": "2026-09-21T14:32:28.880Z"
-    },
-    "investigate": {
-      "source": "wichayutdew/workflow-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
-      "skillPath": "skills/investigate/SKILL.md",
-      "skillFolderHash": "2d9914366c1c90eaec018c3958feea4b5788dcfb",
-      "installedAt": "2026-09-21T14:34:03.974Z",
-      "updatedAt": "2026-11-01T16:30:24.775Z"
-    },
-    "mr-comment": {
-      "source": "wichayutdew/workflow-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
-      "skillPath": "skills/mr-comment/SKILL.md",
-      "skillFolderHash": "5f4af8224dbafc4c8a427d9c4425775b4e842adb",
-      "installedAt": "2026-09-21T14:34:03.976Z",
-      "updatedAt": "2026-11-01T16:30:27.224Z"
-    },
-    "mr-review": {
-      "source": "wichayutdew/workflow-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
-      "skillPath": "skills/mr-review/SKILL.md",
-      "skillFolderHash": "3864597679ee1a56896f89400346b798eb69b27b",
-      "installedAt": "2026-09-21T14:34:03.976Z",
-      "updatedAt": "2026-11-01T16:30:29.479Z"
-    },
-    "work": {
-      "source": "wichayutdew/workflow-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
-      "skillPath": "skills/work/SKILL.md",
-      "skillFolderHash": "aa241cae783dd999da9faac96a26bdb63eb53580",
-      "installedAt": "2026-09-21T14:34:03.976Z",
-      "updatedAt": "2026-11-01T16:30:31.793Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -235,5 +16,98 @@
     "opencode",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "breakdown": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-12-19T08:46:54.507Z",
+      "skillFolderHash": "60d06006cf63ccf7d190e8f866a4d7c371a397f6",
+      "skillPath": "skills/breakdown/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "dashboard-creator": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-12-19T08:46:54.507Z",
+      "skillFolderHash": "86b0f6eb73bfdf84f775f3bfb6aa3eeb67c3a6a3",
+      "skillPath": "skills/dashboard-creator/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "investigate": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-09-21T14:34:03.974Z",
+      "skillFolderHash": "b9b98e5beaeae6055bc3208237d9f0c241210358",
+      "skillPath": "skills/investigate/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "iterative-improvement": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-12-19T08:46:54.507Z",
+      "skillFolderHash": "3a46374eb8586adf1c43481aa0f7144d70207181",
+      "skillPath": "skills/iterative-improvement/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "mr-comment": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-09-21T14:34:03.976Z",
+      "skillFolderHash": "50f966414e893721b6011153f17d807dde0bd407",
+      "skillPath": "skills/mr-comment/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "mr-review": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-09-21T14:34:03.976Z",
+      "skillFolderHash": "28e2b09ca81f15bf6e8108a168684ce3dbb9fa3e",
+      "skillPath": "skills/mr-review/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "using-git-worktrees": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "installedAt": "2026-08-21T18:33:12.320Z",
+      "skillFolderHash": "20c462d1442c5a98c3574c87536032b6776d1cb9",
+      "skillPath": "skills/using-git-worktrees/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "updatedAt": "2026-12-19T08:42:43.900Z"
+    },
+    "work": {
+      "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
+      "installedAt": "2026-09-21T14:34:03.976Z",
+      "skillFolderHash": "dbf214f692c3224f1af6326eaa48589670cd7495",
+      "skillPath": "skills/work/SKILL.md",
+      "source": "wichayutdew/workflow-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
+      "updatedAt": "2026-12-19T08:46:54.507Z"
+    },
+    "writing-plans": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "installedAt": "2026-08-21T18:33:12.340Z",
+      "skillFolderHash": "b4f9294a1913af5a817e8915022a88033b40bc1c",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "updatedAt": "2026-12-19T08:42:43.906Z"
+    }
+  },
+  "version": 3
 }

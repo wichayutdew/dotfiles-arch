@@ -1,27 +1,13 @@
 # Stage: checkout-source
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+Bind fetched evidence to the recorded task under [task workspace](../generic/task-workspace.md). Preserve inherited paths, root name, dirty progress, ownership and confirmed action IDs. This stage does not change checkout contents, branches or indexes.
 
----
+For prepared helper-managed workspaces, run `python3 scripts/task-workspace.py <absolute-manifest> --check`; validate custom contexts in place. For standalone intake, validate read-only inspection evidence and the proposed manifest without creating editable worktrees or checking nonexistent paths. Check the repositories needed for the selected review against the fetched source, including local changes, and preserve fork identity. A reply-only question can use already pinned inspection evidence. Acquire a read-only clone only when a claim or binding still needs local inspection.
 
-Bind the reviewed source branch without disturbing unrelated work.
+Retrieval may fetch objects/remote refs, never checkout, pull, reset, stash, clean or overwrite bound worktrees. Distinguish verified local/pushed progress from external commits using the checkpoint. Refresh invalid assumptions through fetch/plan. Retain closed/merged-entry evidence for reporting while independent reviews continue.
 
-Input: `the invoking request`
-Evidence: `{{last.summary}}`
+Missing paths retain their original identities. Use separate read-only inspection if needed, documenting exact reconstruction for approval; never silently substitute that clone as editable. Reused resources are not re-enrolled for cleanup. Unsafe identity/path/branch collisions block affected work.
 
-Reuse a suitable existing source checkout/worktree. Compare its origin, branch, HEAD and dirty baseline with fetched source identity. If isolation is needed, use the runtime's worktree facility or a safe isolated checkout. Immediately register a newly created worktree/clone per [Workspace cleanup](../generic/cleanup.md); never register an existing reused checkout. Carry the ledger path with the workspace identity. Never stash, reset, clean, delete, or overwrite unrelated files.
+`ready`: safe existing bindings, exact missing-resource recovery proposal, or verified standalone evidence/proposed preparation. `gaps`: changed/incomplete source evidence. `handoff`: transient retrieval failure. `blocked`: no safe binding/reconciliation.
 
-Fetch/reconcile incoming commits before edits. Preserve another contributor's commits; do not silently implement an old plan on a newer head. On continuation, distinguish our verified local/pushed commits from external movement using the checkpoint. A merged/closed review has no active source-edit delivery; retain evidence for the planner to report remaining work.
-
-`ready`: workspace is safely bound with current source evidence.
-`gaps`: source/evidence changed or is incomplete; refresh through fetch.
-`handoff`: transient mechanical/fetch failure.
-`blocked`: no safe checkout or reconciliation is possible.
-
-## Required response
-
-# Completed
-<prior evidence references, workspace cwd/origin/branch, fetched and local HEAD, dirty baseline, incoming-commit assessment>
-
-# Remaining
-<exact mechanical work, or None.>
+Checkpoint the source/binding and dirty-state comparison, including any exact recovery proposal.

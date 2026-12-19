@@ -1,40 +1,27 @@
 # Stage: plan
 
-Build the plan with this skill’s [plan template](../generic/plan-template.md). The template defines the artifact structure; this prompt defines how to produce it.
+Enter only when there is a new proposed hosted action. Extend the verified findings with the publication section of the [plan template](../generic/plan-template.md). Reuse the existing criteria and evidence. Present the exact actions and material uncertainties for [conversation approval](../generic/approval-review.md).
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+Keep required changes, optional `nit:` comments and evidence requests distinct under [five-pillar rules](../generic/review-pillars.md). Explain each finding's interpretation, supporting/counter-evidence, uncertainty and concrete correction; test-gap comments name a given/when/then scenario. Use professional, specific wording and valid changed-line anchors; label relevant pre-existing code accurately. Include every user-answerable decision in this same gate. Incorporate corrections before explicit publication approval.
 
----
+Deduplicate root causes and current discussions. Assess human responses on threads this review started, proposing exact follow-up text or local `resolve-ready` recommendations. Preserve rejected intended decisions. Missing proof needs an exact scenario/revision/result request; link an existing equivalent request and keep it outstanding. Surface it locally even when publishing is unavailable. Optional nits alone do not make the advisory verdict blocking.
 
-Turn reviewer findings into comments the user can approve.
+Prepare `<review-artifacts>/actions.json` according to [review actions](../generic/review-actions.md), then run:
 
-Input: `the invoking request`
-Findings: `{{last.summary}}`
-Rejected plan: `{{gate.artifact}}`
-Feedback: `{{gate.feedback}}`
+```bash
+bash scripts/publish-review.sh <actions.json> --dry-run --with-digest
+```
 
-Use only actionable, evidence-based findings anchored to the reviewed head. Keep the proposed published text specific, professional, and consistent with its detailed suggestion. Include every user-answerable review decision and its impact in the existing `Reviews` or `Publication contract` sections; do not ask separately. Approval feedback returns to this plan stage and the artifact is re-presented at the same review gate.
+Put final bodies/markers, action table, approval digest, stable journal path and reconciliation ledger in the artifact. The contract owns field/anchor validation; you own finding truth and exact approval. Generic comments need a concrete reason or MR-level evidence request; never invent fallback types/placeholders. Refresh stale evidence rather than rewriting approved anchors.
 
-Carry each finding's severity, trigger, baseline/contract, impact and verification limits into the proposed comment. Deduplicate existing discussions and root causes. Always complete this plan step. With no findings and no requested summary publication, record the reviewed SHA, coverage and limitations using the template, set publication to None, and return `done`; no ceremonial comment or empty approval cycle is implied.
+If proposed actions become obsolete, return the existing verdict, outstanding proof and discussion IDs (`done`). Outstanding proof keeps the quality gate open. `ready`: exact actions are ready for human approval, not yet publication. `gaps`: findings evidence incomplete (an explicit no-action result is complete). `refresh`: changed head/state. `handoff`: transient read failure. `blocked`: safe evidence or authority unavailable.
 
-Give every publication action a stable marker and capture current review state/head plus confirmed/unconfirmed action IDs for retry reconciliation. Refresh stale evidence instead of publishing obsolete anchors.
-
-Construct publication actions before submitting this artifact, as one `<run-dir>/actions.json` for [`scripts/publish-review.sh`](../scripts/publish-review.sh) (schema in its header): `kind`, `host`, `project`, `iid`, `expectedHeadSha` and, for GitLab, `diffRefs` copied from fetch `index.json`; per action `id`, `type`, `path`, `oldPath`, `line`, `side` (`new` by default, `old` for a removed line), the exact `body` and a stable `marker`. Every finding on a changed diff line is an `inline-comment`. Use `generic-comment` only when a valid text position is impossible, with its `reason`. An inline action has no generic fallback if it fails. In the artifact include the `actions.json` path, a table of `id | type | path:line | body`, and the ledger from `bash scripts/publish-review.sh <actions.json> --dry-run` (read-only); no placeholders.
-
-`done`: no actionable findings and no requested summary publication; report the no-action plan locally.
-`ready`: every intended comment has the required artifact content and is ready for review.
-`handoff`: transient read failure.
-`refresh`: head/state changed; fetch and revalidate before revising/reusing approval.
-`blocked`: required safe evidence or authority cannot be obtained.
-
-
-## Required ready response
-On `ready` or `handoff`, put the complete proposed review-comment and publication-action ledger in `Completed`.
+## Required response
 
 # Completed
-<complete review plan ledger>
+
+complete review artifact, exact action/digest/journal ledger or no-action rationale.
 
 # Remaining
-<exact remaining work, or None.>
 
-When findings evidence is missing or incomplete (an explicit no-action result is complete), return `gaps` with exact missing fields so the workflow re-enters review.
+decisions/evidence/work, or None.

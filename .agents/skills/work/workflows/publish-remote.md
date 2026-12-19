@@ -1,38 +1,28 @@
 # Stage: publish
 
-Use the invoking request and complete source evidence, inline or through the evidence references defined in SKILL.md.
+Reconcile the approved plan, current workspace/remote heads, review state and confirmed/unconfirmed actions. Use [Host CLI](../generic/host-cli.md). Reconcile ambiguous writes before retrying; external movement on an open review requires `refresh`, never overwriting contributor commits. Stop obsolete delivery to merged/closed entries and continue other authorized entries. Local-only/no-commit/no-publication contracts return verified local evidence without prohibited remote actions/uploads.
 
----
+Confirm [verify](verify.md)'s scenario evidence still applies to the current source and environment. Before pushing or creating a review, map every in-scope criterion to passing real-entry-point proof and confirm reviewer-accessible copies or links exist. Run `python3 scripts/review_delivery.py check-evidence --input <evidence.json> --expected-revision <source-sha>`; inspect its criterion mapping against the approved plan and open the hosted proof links yourself. Failed, waived, unexecuted or stale scenarios do not qualify for MR delivery: return `gaps` for fixable gaps or `blocked` for unavailable required prerequisites. Do not repeat unchanged valid runs. Local-only results may use local proof paths.
 
-Push the verified branch and open or update the PR/MR with `glab`/`gh` per [Host CLI](../generic/host-cli.md). Use MCP only if the CLI is missing or unauthenticated, and record why.
+Serialize authorized `publication.repositories[]` writes, parent first for stacks. Bind cwd, fork source/target identities, branches and expected head; confirm each child target still equals its verified parent SHA. Never publish reference repositories or infer another repository's authority. Validate the approved Conventional Commit title, then push without force: `git push --set-upstream origin <sourceBranch>`.
 
-Request: `the invoking request`
-Approved plan: `the approved plan artifact from this run`
+Use the [review delivery contract](../references/review-delivery.md): prepare/preview the payload, then apply authorized creation with the exact digest and persistent journal. The helper handles paginated fork-aware matching, revision guards and readback. Preserve unconfirmed publication state.
 
-First reconcile workspace, current remote SHA, existing PR/MR state and completed actions. On a timeout, read remote state before retrying a push/create/update; reuse the existing branch/review and record returned IDs. Do not repeat an ambiguous mutation until its state is established. External movement on an open review returns refresh without overwriting contributor commits. A merged/closed review returns done and stops obsolete delivery with an accurate completed/unconfirmed/remaining report; do not claim undelivered actions completed.
+Prepare a title and description using the [MR/PR format](../generic/review-format.md). For a verified repository template, place the current proof in its intended section. Otherwise prepare the full fallback with `render-evidence --by-criterion`, pass it as `fallbackDescription` to the [delivery helper](../references/review-delivery.md), and omit the body on creation. Read back the host body and add the validated fallback inside the managed region before handoff.
 
-A local-only/no-commit/no-publication contract skips prohibited actions and returns the verified local result.
+For an existing review, update only its `<!-- ai-only-start -->` / `<!-- ai-only-end -->` region. Render one current summary of the final behavior, acceptance criteria, validation, required image proof and unresolved limits. Use `review_delivery.py render-summary` for current validation and image proof when applicable. Drop superseded notes from the managed region. Reuse its markers or append them if the host has no appropriate test/results heading. Keep the existing title and text outside the markers.
 
-Derive host, repository, and target from the observed `origin` of `repositories[0].cwd`. Never push from `role: reference` clones. Validate the approved Conventional Commit title first. Push only with non-force `git push --set-upstream origin <sourceBranch>`.
+Use `scripts/review_metadata.py check --input <metadata.json> --expected-revision <source-sha>` to verify delivery at the published SHA. Include `priorTitle`, `priorDescription`, the final `scope` (capability, behavior, acceptance, proof, superseded phrases and applicable evidence links), the desired `title` and `description`, `assessment` with both fields true, and the host `readback`. Include `repositoryTemplate: false` for the fallback and use `refresh` with the current `fallbackDescription` to update its region. Verify all proof links and the final readback. Unshareable required proof or failed metadata checks block handoff.
 
-GitLab: find an open MR with `glab api --hostname <host> "projects/<id>/merge_requests?state=opened&source_branch=<sourceBranch>"`; create with `glab mr create -R <host>/<project> -s <sourceBranch> -b <target> -t '<approved title>' -d "$(cat <body.md>)" -y`. GitHub: `gh pr list -R <host>/<owner>/<repo> --head <sourceBranch> --json number,url,state`; create with `gh pr create -R <host>/<owner>/<repo> -H <sourceBranch> -B <target> -t '<approved title>' -F <body.md>`. Read back with `glab api --hostname <host> projects/<id>/merge_requests/<iid>` / `gh pr view <n> -R … --json url,title,body,headRefOid`.
+Immediately after each created or updated MR has its proof read back, run `mr-review` against that MR and exact source head. Use its read-only five-pillar findings as the author-side check; its separate approval gate applies only if publishing reviewer comments is requested. Fix blocking findings or missing-evidence requests through implement → verify → publish, update proof for the new head, then rerun review. Record the final advisory verdict and nonblocking notes in the task handoff. A review that cannot inspect the current MR and proof blocks ready handoff. This review does not approve or merge the MR.
 
-New review: fill only a verified repository or host description template (local `.gitlab/merge_request_templates/*.md` or `.github/pull_request_template.md` in `repositories[0].cwd`). Never invent a free-form body. If no template is verified, create it with no description adjustment; read back its description and treat that exact body as the template before updating the managed region.
+Check the pushed source with `bash scripts/ci-wait.sh <kind> <host> <project> <sha> [--mr <iid>] --timeout 0`. Exit `0` confirms required CI; `1` returns job evidence to implementation; `2` continues via platform callback or bounded polling; `10` refreshes moved source. Keep source/synthetic SHAs and job links. Push/review creation alone is incomplete.
 
-Existing open review: title is immutable. Change only the interior of one matching pair:
+Checkpoint the [workspace handoff](../generic/task-workspace.md#work-to-comment-handoff) with reviews, source/target heads, delivery IDs, journal/context/ledger paths and scenario evidence. Preserve pending decisions and unconfirmed actions. Story handoffs retain only their scope; epic handoffs map every criterion to stories, reviews, dependency edges, proof and verified/pending/blocked launch checks, including dependencies without reviews. The user decides launch. Later review/comment runs reuse this record; retain resources until explicit cleanup.
 
-<!-- ai-only-start -->
-<!-- ai-only-end -->
-
-Run `bash scripts/update-managed-region.sh <gitlab|github> <host> <project> <iid> <region.md>`: no markers → it appends one pair; mixed, duplicated, or malformed markers → exit `3` (`blocked`); merged/closed → exit `11` (`done`); it reads the description back. Never replace the whole body. Never approve, merge, or close.
-
-After push and the permitted review update, inspect CI for the published commit as required by [verify](verify.md) with `bash scripts/ci-wait.sh <gitlab|github> <host> <project> <pushed sha> [--mr <iid>]` (polls every 90 s for up to 45 min): exit `0` → continue; `1` → `gaps` with the printed job evidence; `2` → `handoff` (rerun later for the same SHA); `10` → `refresh`. Return `handoff` while required CI is running, and return failures to the implementation/verification loop. A successful push or review creation alone does not mean the work is complete.
-
-`ready`: authorized delivery is read back and current-source required CI passes (or explicit waivers are stated); local-only contracts report verified local work.
-`gaps`: a required CI job failed or a required check is missing; return to implement with job evidence.
-`refresh`: external movement on an open review invalidates delivery; reconcile the plan and its approval before further mutation.
-`done`: review merged/closed; report actual delivery state locally without obsolete push/update actions.
-`handoff`: required CI is running, or a transient failure prevents confirmation; resume from the existing pushed commit and review.
-`blocked`: unsafe or ambiguous state.
-
-On `ready` or `done`, retain resources for review and report the cleanup ledger path. If the user requests cleanup, follow [Workspace cleanup](../generic/cleanup.md) and run the shipped helper to remove all tracked worktrees and recent clones; do not use a broad `rm -rf <workspace.root>`.
+`ready`: authorized delivery and reviewer-accessible current proof read back, title and description metadata check passed at the delivered source SHA, author-side review has no blocking finding or evidence request, and required CI passes; local-only contracts report local evidence.
+`gaps`: failed CI/scenario or missing/stale required proof.
+`refresh`: source/target movement invalidates delivery.
+`done`: all remaining entries merged/closed; report actual completed/unconfirmed work.
+`handoff`: CI runs or transient confirmation remains; resume the same commit/review.
+`blocked`: unsafe identity/state, missing required prerequisite or unavailable evidence-sharing authority.

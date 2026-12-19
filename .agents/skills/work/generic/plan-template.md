@@ -1,37 +1,35 @@
-# Work plan
+# Overview
 
-Lead with a one-sentence outcome. Use compact tables for acceptance criteria, tasks, validation and risks; short bullets for remaining details. Add a small Mermaid diagram for meaningful dependencies or flow. Keep every required field and machine-readable block; link supporting evidence instead of repeating it.
+<Summarize the proposed implementation and resulting behavior in at most three sentences.>
 
-## Goal/Acceptance Criteria
-<Current requested outcome and observable completion criteria, including relevant conditions and affected consumers.>
+<Use one or more Mermaid diagrams or tables to show the affected flow, responsibilities, or acceptance outcomes. A table works when Mermaid cannot render.>
 
-## Non Goal
-<Scope boundaries and behavior outside this change.>
+# Step(s)
 
-## Implementation Steps and Tests
-<Scoped changes and applicable repository guidance. Record candidate paths/symbols, fit or gap, reuse/extension/new-code decision, and owning responsibilities. Group coherent tasks and explain independence or necessary serialization.>
+- <List the main steps the ticket owner can review for direction. Include relevant prerequisites and ordering. A step can cover a contract decision, setup, or validation as well as implementation.>
 
-| Task / deliverable | Depends on | Exclusive writable paths | Interface prerequisites | Checks / exclusive resources | Testing approach and rationale | Concurrency group |
-| --- | --- | --- | --- | --- | --- | --- |
-| <ID and coherent result> | <IDs or none> | <paths owned by this task> | <stable contracts or prerequisite results> | <commands, shared services/build outputs, combined reruns> | <TDD with benefit, or relevant validation> | <ready together or sequential reason> |
+# Test(s)
 
-<Parent scheduling: normally 2–3 independent ready workers, bounded by runtime capacity; parent owns shared-file integration and Git/index mutations. Record any explicit test mandates.>
+- <List proposed functional and regression E2E tests through the real entry points. State what each test proves and how to capture evidence. Include the happy path, relevant edge cases, and both variants for active experiments or the surviving behavior after retirement.>
+- <Propose a focused unit test only for complex, bug-prone logic. Record any tests the user or repository explicitly requires. For docs/config changes without a runnable entry point, plan a workflow walkthrough or applicable validation.>
 
-## Validation
-<Evidence required per acceptance criterion, the artifact/revision/environment checked, applicable current-source CI, and any explicit waivers/limitations. Reuse valid checks; rerun those invalidated by later changes.>
+Save detailed scenario inputs, expected results, repository guidance, task ownership, risks, commands and state in a linked execution record. For an epic, map criteria and children to slices, prerequisites and proof in that record. Present the material decisions and exact scoped actions for approval alongside the plan.
 
-## Risks/Decisions Needed
-<Material risks, required prerequisites with confirmed readiness or remaining assumptions, user-answerable decisions/actions, and required authorizations.>
-
-## Publications Contract/Metadata
-<Authorized commit/push/review actions and exact publication content/fields, or local-only restrictions; observed host, branches and template.>
-
-## Execution appendix (machine-readable)
-<Concrete worker/check/publication commands and verified repository identities. Retain current scope/decisions, approval or scoped exception evidence, completed actions and remaining work in one task record. An approved existing context retains its actual paths and relevant prior edits; the layout below is the new-workspace default.>
+Use this YAML in the linked execution record.
 
 ```yaml
-workspace: {workId: <tracker-key-or-branch-derived-id>, workIdSource: <tracker-or-branch>, root: <absolute-ticket-root>}
+workspace: {launchDirectory: <absolute-invoking-cwd>, workId: <ticket-id-or-short-summary>, workIdSource: <tracker-or-summary>, root: <launchDirectory/workId>}
+scope: {kind: <direct|story|epic>, source: <requirement or tracker identity>}
+delivery: [<in-scope story/criterion, slice and workspace entry, target, dependencies, checks and external prerequisites>]
 repositories:
-  - {name: <repo>, role: primary, origin: <url>, primaryCheckout: <existing-checkout-or-null>, cwd: <ticket-root/repo>, baseBranch: <branch>, baseHead: <sha>, sourceBranch: <branch>}
-  - {name: <repo>, role: reference, origin: <url>, cwd: <ticket-root/repo>, rev: <sha-or-ref>}
+  - {name: <unique-name>, role: primary, origin: <url>, primaryCheckout: <existing-clone-or-null>, cwd: <root/name>, baseBranch: <branch>, baseHead: <sha>, sourceBranch: <branch>}
+  - {name: <unique-name>, role: editable, origin: <url>, primaryCheckout: <existing-clone-or-null>, cwd: <root/name>, baseBranch: <branch>, baseHead: <sha>, sourceBranch: <branch>}
+  - {name: <unique-name>, role: reference, origin: <url>, primaryCheckout: <existing-clone-or-null>, cwd: <root/name>, rev: <pinned-sha>}
+publication:
+  repositories: [<per-repository actions, source/target identities, title/template and authorization>]
+contextArtifact: <root/.task-context.json>
+cleanupLedger: <absolute-ledger-path>
+reviews: [<canonical URL, host/project/number, sourceOrigin/targetOrigin, sourceBranch/sourceHead, target branch, taskContext path, known execution workspace/session/host/thread references or null, confirmed commit/push/CI/reply IDs>]
 ```
+
+Preserve this complete task record and its absolute artifact path across conversations for `mr-comment`; that workflow reuses the root and repository bindings. Store the helper input as JSON using the schema in [Task workspace](task-workspace.md); YAML above is the plan presentation, not helper input.
