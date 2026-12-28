@@ -78,16 +78,6 @@
       "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
       "updatedAt": "2026-12-19T08:46:54.507Z"
     },
-    "using-git-worktrees": {
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "installedAt": "2026-08-21T18:33:12.320Z",
-      "skillFolderHash": "20c462d1442c5a98c3574c87536032b6776d1cb9",
-      "skillPath": "skills/using-git-worktrees/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "updatedAt": "2026-12-19T08:42:43.900Z"
-    },
     "work": {
       "commit": "a2a98e23c76e0e05b1ae6f57b819adc6bca33a2e",
       "installedAt": "2026-09-21T14:34:03.976Z",
@@ -97,16 +87,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/wichayutdew/workflow-skills.git",
       "updatedAt": "2026-12-19T08:46:54.507Z"
-    },
-    "writing-plans": {
-      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "installedAt": "2026-08-21T18:33:12.340Z",
-      "skillFolderHash": "b4f9294a1913af5a817e8915022a88033b40bc1c",
-      "skillPath": "skills/writing-plans/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git",
-      "updatedAt": "2026-12-19T08:42:43.906Z"
     }
   },
   "version": 3
