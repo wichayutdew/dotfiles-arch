@@ -15,29 +15,13 @@ Make the smallest coherent change, follow local conventions, and support claims 
 
 ## Planning and approval
 
-- Save plans under `~/repositories/personal/plans/plannotator/`.
-- For implementation, reuse a suitable linked worktree or create one under `~/repositories/worktrees/`.
-- Obtain Plannotator approval before editing product code.
+- If the agent has questions about the user’s input, that round requires plan review and explicit user approval before implementation.
+- Before submitting a plan for review, ask the user to resolve any ambiguity that existing evidence cannot answer. Continue asking follow-up questions until the requirements and acceptance criteria are clear.
+- Review plans in the active conversation. Lead with the intended outcome, a compact table of observable acceptance criteria, a small diagram when it explains the flow, and the exact decision/actions to approve. Keep implementation detail and machine-readable handoffs in the linked complete plan.
+- Obtain explicit approval of the current plan and scoped actions before editing product code or making gated external writes. Native Plan mode is optional and controlled by the host; read-only planning and conversation approval work without it.
+- Record the approved artifact version and the user’s decision. Feedback revises the same plan; silence, tool acknowledgments and bot decisions are not approval. Revisit only changes that invalidate the approved scope.
 - After approval, complete all in-scope work and verification without asking for routine approval again.
 - Stop only for missing required information, credentials, authority, an out-of-scope decision, or a failure that available evidence cannot resolve.
-
-<!-- plannotator:blocking-plan-review:start -->
-### Blocking plan review
-
-Run the saved plan through an explicit gate before ending the turn:
-
-```bash
-~/.local/bin/plannotator annotate "<plan-path>" --gate --json --require-approval
-```
-
-- Expand `~/` before quoting the plan path.
-- Wait until the process exits. If the tool returns a session ID, keep waiting on that session. Do not end the turn, abandon the process, or open duplicate reviews while a decision is pending.
-- `approved` + exit `0`: incorporate notes and proceed with approved work.
-- `annotated` + exit `1`: revise the plan and submit it again before implementation.
-- `dismissed`, invalid/missing JSON, or failure: do not implement; report the outcome.
-- Do not use `--hook` or rely on an end-of-turn hook for this transition.
-- If using a structured gate tool with an `artifact` field, pass the complete Markdown text; the CLI above takes a file path.
-<!-- plannotator:blocking-plan-review:end -->
 
 ## PRs and merge requests
 
@@ -49,12 +33,12 @@ Run the saved plan through an explicit gate before ending the turn:
 
 Use the skill that matches the user's request, even when the user does not name it.
 
-- For implementation requests, use `work`. Once the PR or MR is open, use `mr-comment` to triage review feedback and iterate until the review is addressed.
+- For implementation requests, use `work`. Once the merge request is open, use `mr-comment` to triage review feedback and iterate until the review is addressed.
 - When asked to review specific changes, use `mr-review`.
 - For investigation requests, use `investigate`.
 - When asked to break down an investigation into work items, use `breakdown`.
 
-Whenever the user raises a concern, repeats a request, corrects the agent, or offers a suggestion, use `iterative-improvement` alongside the current task. This applies throughout the session, including during declarative workflow steps. If the skill is unavailable, acknowledge the feedback and apply it directly to the current task.
+Whenever the user raises a concern, repeats a request, corrects the agent, or offers a suggestion, use `iterative-improvement` alongside the current task. This applies throughout the session, including during declarative workflow steps.
 
 ## Skills and delegation
 
