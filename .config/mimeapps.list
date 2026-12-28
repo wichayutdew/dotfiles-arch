@@ -1,5 +1,16 @@
 [Default Applications]
 x-scheme-handler/postman=Postman.desktop
 x-scheme-handler/bitwarden=bitwarden.desktop
+x-scheme-handler/rnio=raindrop.desktop
+x-scheme-handler/http=org.ladybird.Ladybird.desktop
+x-scheme-handler/https=org.ladybird.Ladybird.desktop
+text/html=org.ladybird.Ladybird.desktop
+application/xhtml+xml=org.ladybird.Ladybird.desktop
+x-scheme-handler/about=org.ladybird.Ladybird.desktop
+x-scheme-handler/unknown=org.ladybird.Ladybird.desktop
 
 [Added Associations]
+x-scheme-handler/http=org.ladybird.Ladybird.desktop;
+x-scheme-handler/https=org.ladybird.Ladybird.desktop;
+text/html=org.ladybird.Ladybird.desktop;
+application/xhtml+xml=org.ladybird.Ladybird.desktop;

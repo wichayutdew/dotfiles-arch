@@ -47,9 +47,10 @@ PACKAGES=(
   spotify
 	discord
   onlyoffice-bin
-  zen-browser-bin
+  ladybird-bin
 	obsidian-bin
 	bitwarden-bin
+	raindrop
 
   # Hyprland
   hypridle

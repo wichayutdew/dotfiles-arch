@@ -37,6 +37,31 @@
             "connectionToggleable": true
          }
       },
+      "@lardissone/store.raycast.raindrop-io": {
+         "preferences": {
+            "additionalItemToDisplayInList": "link",
+            "displayDate": "lastUpdated",
+            "fetchAllResults": false,
+            "sortBy": "",
+            "tagsDisplay": "1",
+            "titleOnly": false,
+            "useLastCollection": false
+         },
+         "entrypoints": {
+            "add": {
+               "enabled": false
+            },
+            "latest_bookmarks": {
+               "enabled": false
+            },
+            "quick_add": {
+               "enabled": false
+            },
+            "save_browser_tab": {
+               "enabled": false
+            }
+         }
+      },
       "@rastsislaux/store.vicinae.pulseaudio": {
          "entrypoints": {
             "inputDevices": {

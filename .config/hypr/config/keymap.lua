@@ -5,7 +5,7 @@
 ---- APPS ----
 local spotlight = "vicinae toggle"
 local terminal = "ghostty"
-local browser = "zen-browser"
+local browser = "ladybird"
 local pwdManager = "bitwarden"
 local notes = "obsidian"
 local music = "spotify"
