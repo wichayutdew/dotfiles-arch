@@ -90,6 +90,7 @@ PACKAGES=(
 
   # AI
   pi-coding-agent-bin
+	grok-cursor-bin
 
   # Code version manager
   mise
