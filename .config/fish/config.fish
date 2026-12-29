@@ -35,3 +35,6 @@ alias ci 'zi'
 alias c 'z'
 alias y 'yazi'
 alias cc 'pi'
+
+# agent-host: ~/.local/bin on PATH
+fish_add_path $HOME/.local/bin
