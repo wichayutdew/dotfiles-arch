@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "1.12.0",
   "defaultProvider": "openrouter",
-  "defaultModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "defaultModel": "openrouter/free",
   "defaultThinkingLevel": "medium",
   "shellPath": "/usr/sbin/fish",
   "packages": [
@@ -25,7 +25,7 @@
   "transport": "auto",
   "quietStartup": false,
   "outputPad": 1,
-  "theme": "system",
+  "theme": "light/dark",
   "fullscreenExitOutput": "transcript",
   "fullscreenScrollbar": "auto",
   "extensions": [
@@ -33,7 +33,8 @@
   ],
   "showHardwareCursor": false,
   "markdown": {
-    "mermaid": "streaming"
+    "mermaid": "streaming",
+    "showLinkUrls": true
   },
   "warnings": {
     "anthropicExtraUsage": true
@@ -42,5 +43,8 @@
   "fullscreenWheelScrollLines": "auto",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0"
-  }
+  },
+  "cacheWarming": "idle",
+  "hideThinkingBlock": true,
+  "collapseChangelog": false
 }
