@@ -45,7 +45,6 @@ PACKAGES=(
   # GUI Apps
   ghostty
   spotify
-	discord
   onlyoffice-bin
   ladybird-bin
 	obsidian-bin

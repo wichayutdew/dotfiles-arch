@@ -15,6 +15,7 @@
    "escape_key_behavior": "",
    "favicon_service": "twenty",
    "font": {
+      "rendering": "native",
       "normal": {
          "family": "JetBrainsMono Nerd Font Propo",
          "size": 10
@@ -22,7 +23,7 @@
    },
    "theme": {
       "dark": {
-         "name": "gruvbox-dark",
+         "name": "catppuccin-macchiato",
          "icon_theme": "Breeze"
       }
    },
@@ -64,6 +65,9 @@
       },
       "@rastsislaux/store.vicinae.pulseaudio": {
          "entrypoints": {
+            "configuration": {
+               "enabled": false
+            },
             "inputDevices": {
                "enabled": true
             },
