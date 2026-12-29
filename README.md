@@ -203,12 +203,17 @@
 
 The Hyprland config uses Alt as its Command modifier. OCR runs locally and
 leaves the clipboard unchanged if the selection is canceled or no text is found.
-It uses an existing Tesseract installation with language data and a clipboard
-command such as `wl-copy`.
+The package installer includes Tesseract, English and Thai language data, and
+the Wayland clipboard tool. To install just the OCR dependencies, run:
+
+```sh
+yay -S --needed tesseract tesseract-data-eng tesseract-data-tha wl-clipboard
+```
 
 Hyprpaper uses `~/Pictures/wallpaper.jpg` in light mode and
 `~/Pictures/wallpaper-dim.jpg` in dark mode. When only one file exists, it is
-used for both modes. From a terminal inside Hyprland, apply the current theme's
+used for both modes. The wallpaper follows Darkman when it is running and
+GSettings otherwise. From a terminal inside Hyprland, apply the current theme's
 image or check the active images with these commands.
 
 ```sh

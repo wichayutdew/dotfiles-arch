@@ -26,32 +26,21 @@ brightness_state() {
 }
 
 display_gauge() {
-    local kind=$1 visibility icon
+    local kind=$1 output fifo
     (( value > 100 )) && value=100
-    case $kind in
-        volume)
-            icon=audio-volume-high-symbolic
-            if (( muted )); then icon=audio-volume-muted-symbolic; fi
-            ;;
-        mic)
-            icon=audio-input-microphone-symbolic
-            if (( muted )); then icon=microphone-sensitivity-muted-symbolic; fi
-            ;;
-        brightness) icon=display-brightness-symbolic ;;
-    esac
     if (( muted )); then value=0; fi
+    output=$("$hyprctl_cmd" -j monitors | jq -er '([.[] | select(.focused)] | first // empty).name') || return 0
+    [[ $output =~ ^[[:alnum:]_.-]+$ ]] || return 0
+    local directory=$hypr_runtime/dotfiles-adjustment
+    [[ -p $directory/$output.fifo ]] || return 0
 
-    if visibility=$(gdbus call --session --timeout 1 --dest org.erikreider.swaync.cc \
-            --object-path /org/erikreider/swaync/cc --method org.erikreider.swaync.cc.GetVisibility 2>/dev/null) &&
-            [[ $visibility == '(false,)' ]] &&
-            gdbus call --session --timeout 1 --dest org.freedesktop.Notifications \
-                --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.Notify \
-                'Desktop Adjustment' 0 "$icon" '' '' '[]' \
-                "{'value': <int32 $value>, 'transient': <true>, 'synchronous': <'desktop-adjustment'>, 'SWAYNC_BYPASS_DND': <true>}" \
-                1250 >/dev/null 2>&1; then
-        return
-    fi
-    "$hyprctl_cmd" eval "dotfiles_adjustment_popup('$kind', $value, $muted)" >/dev/null
+    exec 8>"$directory/updates.lock"
+    flock -w .25 8 || return 0
+    timeout .15 bash -c 'printf "%s\n" "$2" > "$1"' bash "$directory/$output.fifo" "$kind $value $muted" || return 0
+    for fifo in "$directory/"*.fifo; do
+        [[ -p $fifo && $fifo != "$directory/$output.fifo" ]] || continue
+        timeout .15 bash -c 'printf "hide\n" > "$1"' bash "$fifo" || true
+    done
 }
 
 case "${1:-}" in
@@ -79,6 +68,12 @@ case "${1:-}" in
         kind=volume
         ;;
     *) exit 64 ;;
+esac
+
+case $1 in
+    volume-up|volume-down)
+        pw-play --latency=20ms --volume=0.2 "${BASH_SOURCE[0]%/*}/volume-tick.wav" >/dev/null 2>&1 &
+        ;;
 esac
 
 case $kind in

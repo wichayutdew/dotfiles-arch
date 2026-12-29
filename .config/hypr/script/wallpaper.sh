@@ -5,12 +5,27 @@ source "${BASH_SOURCE[0]%/*}/../desktop.sh"
 wallpaper_dir=$HOME/Pictures
 declare -A sent
 
+theme_mode() {
+    local mode
+    if command -v darkman >/dev/null && mode=$(timeout 1 darkman get 2>/dev/null); then
+        case "$mode" in
+            dark|light) printf '%s\n' "$mode"; return ;;
+        esac
+    fi
+    mode=$(gsettings get org.gnome.desktop.interface color-scheme) || return 1
+    if [[ $mode == "'prefer-dark'" ]]; then
+        printf 'dark\n'
+    else
+        printf 'light\n'
+    fi
+}
+
 wanted_image() {
-    local scheme preferred fallback
-    scheme=$(gsettings get org.gnome.desktop.interface color-scheme) || return 1
+    local mode preferred fallback
+    mode=$(theme_mode) || return 1
     preferred=$wallpaper_dir/wallpaper.jpg
     fallback=$wallpaper_dir/wallpaper-dim.jpg
-    if [[ $scheme == "'prefer-dark'" ]]; then
+    if [[ $mode == dark ]]; then
         preferred=$wallpaper_dir/wallpaper-dim.jpg
         fallback=$wallpaper_dir/wallpaper.jpg
     fi
@@ -72,7 +87,7 @@ case "${1:-watch}" in
 esac
 
 exec 9>"$hypr_runtime/dotfiles-wallpaper.lock"
-flock -n 9 || exit 0
+flock -w 5 9 || exit 0
 last_image= last_outputs= missing_image= attempt=0 force=0
 unavailable_since=$SECONDS
 while :; do

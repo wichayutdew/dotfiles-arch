@@ -18,3 +18,12 @@
 window#waybar {
   background: transparent;
 }
+
+#custom-adjustment {
+  background: @surface_container;
+  color: @on_surface;
+  border: 1px solid @outline_variant;
+  border-radius: 14px;
+  padding: 3px 12px;
+  font-size: 12px;
+}
