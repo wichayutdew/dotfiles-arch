@@ -25,6 +25,7 @@
 # except these directories
 !/.config
 !/.agents
+!/system
 !AGENTS.md
 !easyeffects_eq.json
 
