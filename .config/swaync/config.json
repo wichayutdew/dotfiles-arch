@@ -47,23 +47,23 @@
       "actions": [
         {
           "label": "",
-          "command": "swaync-client -cp; sleep 0.3; hyprctl dispatch exec 'path/to/your/screenshot.sh'"
+          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" screenshot"
         },
         {
           "label": "󰹑",
-          "command": "swaync-client -cp; sleep 0.3; hyprctl dispatch exec 'path/to/your/record.sh'"
+          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" record"
         },
         {
           "label": "",
-          "command": "swaync-client -cp; sleep 0.3; hyprctl dispatch exec 'hyprpicker -a'"
+          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" picker"
         },
         {
           "label": "󰪚",
-          "command": "swaync-client -cp; galculator"
+          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" calculator"
         },
         {
           "label": "󰝟",
-          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/controls.py\\\" volume-mute"
+          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua\\\" volume-mute"
         }
       ]
     },

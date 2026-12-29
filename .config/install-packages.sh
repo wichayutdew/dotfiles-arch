@@ -16,6 +16,7 @@ PACKAGES=(
   noto-fonts-cjk
   noto-fonts-emoji
   ttf-jetbrains-mono
+  ttf-jetbrains-mono-nerd
 
   # Bluetooth
   bluez
@@ -41,6 +42,10 @@ PACKAGES=(
   grim
   slurp
   satty
+  wf-recorder
+  hyprpicker
+  wl-clipboard
+  galculator
 
   # GUI Apps
   ghostty
@@ -98,9 +103,11 @@ PACKAGES=(
   tree-sitter-cli
   matugen-bin
   swaync
-  gtk4-layer-shell
-  python-gobject
-  python-cairo
+  gtk-layer-shell
+  lua51-lgi
+  json-glib
+  gsettings-desktop-schemas
+  libnotify
   trash-cli
   openssh
 	darkman

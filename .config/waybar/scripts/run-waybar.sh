@@ -73,7 +73,7 @@ while true; do
             sleep 1
             last_sig="$sig"
             echo "[run-waybar] starting waybar on instance $sig" >> "$LOG"
-            XDG_DATA_DIRS="${XDG_CONFIG_HOME:-$HOME/.config}/waybar:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" \
+            FONTCONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/fonts/fonts.conf" \
                 HYPRLAND_INSTANCE_SIGNATURE="$sig" setsid waybar >> "$LOG" 2>&1 &
         fi
     else

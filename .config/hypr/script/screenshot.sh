@@ -10,7 +10,9 @@ case "${1:-full}" in
         grim - | satty --filename -
 				;;
     region)
-        grim -g "$(slurp)" - | satty --filename -
+        GEOM=$(slurp) || exit 0
+        [ -n "$GEOM" ] || exit 0
+        grim -g "$GEOM" - | satty --filename -
 				;;
     window)
         W=$(hyprctl activewindow -j)

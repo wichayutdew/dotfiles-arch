@@ -1,10 +1,14 @@
 @import url("../../waybar/tokens/colors.css");
 
-window.adjustment {
+window.adjustment-window {
+  background: transparent;
+  box-shadow: none;
+}
+
+.adjustment {
   color: @on_surface;
   font-family: "Noto Sans", sans-serif;
   font-size: 13px;
-  font-weight: 650;
   border-radius: 19px;
   border: 1px solid alpha(@on_surface, 0.24);
   padding: 11px 13px;
@@ -13,18 +17,18 @@ window.adjustment {
   box-shadow: none;
 }
 
-window.adjustment image {
+.adjustment image {
   color: @primary;
 }
 
-window.adjustment progressbar trough {
+.adjustment progressbar trough {
   min-height: 6px;
   background: @outline_variant;
   border: none;
   border-radius: 999px;
 }
 
-window.adjustment progressbar progress {
+.adjustment progressbar progress {
   min-width: 0;
   min-height: 6px;
   margin: 0;

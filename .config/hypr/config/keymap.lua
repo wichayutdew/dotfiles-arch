@@ -55,7 +55,12 @@ hl.define_submap("🪟", function()
 	hl.bind("SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 	hl.bind("SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 	hl.bind("T", hl.dsp.window.float({ action = "toggle" }))
-	hl.bind("F", hl.dsp.window.fullscreen({ action = "toggle" }))
+	hl.bind("F", function()
+		local window = hl.get_active_window()
+		if window then
+			hl.dispatch(hl.dsp.window.fullscreen({ window = window, mode = "fullscreen", action = "toggle" }))
+		end
+	end)
 	hl.bind("Q", hl.dsp.submap("reset"))
 end)
 hl.bind(opt .. " + B", hl.dsp.submap("🪟"))
@@ -75,7 +80,7 @@ hl.bind(opt .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(opt .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 ---- SYSTEM ----
-local controls = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/controls.py" '
+local controls = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua" '
 local feedback_keys = {
 	{ "XF86AudioRaiseVolume", "volume-up" },
 	{ "XF86AudioLowerVolume", "volume-down" },

@@ -1,70 +1,41 @@
-# SwayNC Configuration
+# SwayNC configuration
 
-Simple SwayNC configuration for Hyprland with:
+The Control Center opens from the Waybar bell. Its shortcuts select a screenshot
+region, start or stop a region recording, copy a color, open the calculator, or
+toggle mute. Recordings are saved in your Videos folder.
 
-- Notification Center
-- Do Not Disturb toggle
-- Buttons Grid shortcuts
-- Volume slider
-- Backlight slider
-- MPRIS media controls
-- Notification history
+The volume and brightness keys, sliders, and mute control show a gauge at the
+top-right notification position. The popup and panel use the Waybar Matugen
+palette. The panel launcher uses the configured backlight device if present and
+otherwise uses the first available backlight. Check devices with
+`brightnessctl --list --class backlight`.
 
----
+When a virtual audio output is present, the main volume slider uses WirePlumber
+directly. It reads the current level each time the panel opens. SwayNC's built-in
+per-app mixer is used if `show-per-app` is enabled.
 
-### Dependencies
+## Update an existing session
 
-| Dependency | Purpose |
-| :--- | :--- |
-| **`grimblast`** | Screenshot utility. |
-| **`hyprpicker`** | Color picker utility. |
-| **`wl-screenrec`** | Screen and audio recorder. |
-| **`galculator`** | Calculator with scientific and algebraic modes. |
+Install the declared packages with `./.config/install-packages.sh` from the
+repository root, then log out and back in to reload the Waybar glyph font and start the
+Lua services. `hyprctl reload` applies key bindings but does not rerun startup
+hooks. To restart only the Control Center, close the existing SwayNC process and run
+the same launcher Hyprland uses.
 
----
-
-### Buttons Grid
-
-The `buttons-grid` section uses custom scripts for screenshot and screen recording commands to keep the configuration clean and easier to manage.
-
-Example:
-
-```json
-"actions": [
-  {
-    "label": "",
-    "command": "swaync-client -cp; sleep 0.3; path/to/your/script.sh"
-  },
-  {
-    "label": "󰹑",
-    "command": "swaync-client -cp; sleep 0.3; path/to/your/script.sh"
-  }
-]
+```sh
+pkill -x swaync
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua" start
 ```
 
-> [!NOTE]
-> Make sure your script has been given permission.
+For live adjustment diagnostics, run the helper from a terminal in the Hyprland
+session. `watch` starts the observer, and `volume-up` also exercises on-demand
+popup startup.
 
----
+```sh
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua" watch
+```
 
-### Backlight Device
+## Credits
 
-The brightness keys and overlay use the backlight device selected in SwayNC
-when available. Check available devices with `brightnessctl --list --class backlight`
-and set `widget-config.backlight.device` if your display uses a different name.
-
-### Adjustment overlay
-
-Hyprland starts the GTK layer-shell overlay with `hypr/adjustment/controls.py watch`.
-The volume, mute and backlight controls show a short gauge in the top-right
-notification area. The overlay and panel follow Waybar's Matugen palette.
-
----
-
-# Credits
-
-* **[SwayNC](https://github.com/ErikReider/SwayNotificationCenter)** - Created by **ErikReider**. Thanks for the customizable notifications and panel center.
-* Along with the developers and contributors.
-
----
-Developed by Muhammad Haikal Hakim.
+[SwayNC](https://github.com/ErikReider/SwayNotificationCenter) by Erik Reider
+and contributors. Original dotfile configuration by Muhammad Haikal Hakim.

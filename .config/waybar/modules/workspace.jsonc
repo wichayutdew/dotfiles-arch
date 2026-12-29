@@ -5,12 +5,43 @@
     "persistent-workspaces": {
       "*": [1, 2, 3, 4]
     },
-    "workspace-taskbar": {
-      "enable": true,
-      "format": "{icon}",
-      "icon-size": 16,
-      "icon-theme": "DotfilesWorkspace",
-      "on-click-window": "\"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/activate-app-workspace.sh\" {address} {button}"
+    "window-rewrite-default": "󰊠",
+    "window-rewrite": {
+      "class<(org[.]ladybird[.])?ladybird(-bin)?>": "<span font_family=\"Dotfiles Workspace\">&#xF0000;</span>",
+      "class<(com[.]openai[.])?chatgpt(-desktop)?>": "<span font_family=\"Dotfiles Workspace\">&#xF0001;</span>",
+      "class<(com[.]xai[.])?grok[ ._-]*build>": "<span font_family=\"Dotfiles Workspace\">&#xF0002;</span>",
+      "class<(com[.]bitwarden[.])?bitwarden>": "<span font_family=\"Dotfiles Workspace\">&#xF0003;</span>",
+      "class<com[.]bitwarden[.]desktop>": "<span font_family=\"Dotfiles Workspace\">&#xF0003;</span>",
+      "class<(io[.]raindrop[.])?raindrop([.]io|io)?>": "<span font_family=\"Dotfiles Workspace\">&#xF0004;</span>",
+      // --- Work ---
+      "ghostty": "󰆍",
+      "onlyoffice": "󰏆",
+      "zen": "",
+      "zennotes": "󰹕",
+      // --- Apps ---
+      "discord": "",
+      "spotify": "",
+      "org.kde.kdeconnect.app": "󰦉",
+      "org.qbittorrent.qBittorrent": "󰘿",
+      // --- Graphics & Visual ---
+      "xdg-desktop-portal-gtk": "",
+      "nemo": "",
+      "yazi": "󰇥",
+      "satty": "󰄄",
+      "mpv": "󰕼",
+      // --- System ---
+      "blueman-manager": "",
+      "pavucontrol": "󱕂",
+      "nmgui": "󰐻",
+      // --- Tool ---
+      "nwg-look": "󰒓",
+      "qt5ct": "󰒓",
+      "qt6ct": "󰒓",
+      "designer": "󰒓",
+      "linguist": "󰒓",
+      "assistant": "󰒓",
+      "pixeltool": "󰒓",
+      "qdbusviewer": "󰒓"
     },
     "format-icons": {
       "active": "󰮯",
