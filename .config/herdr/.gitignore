@@ -5,3 +5,5 @@ herdr.sock
 herdr-client.sock
 .plugins.lock
 release-notes.json
+session-snapshots/
+
