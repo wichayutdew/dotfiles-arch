@@ -10,7 +10,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(desktop_session)
 	hl.exec_cmd('"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/run-waybar.sh"')
 	hl.exec_cmd("vicinae server")
-	hl.exec_cmd("/usr/lib/hyprpolkitagent")
+	hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY && systemctl --user start hyprpolkitagent.service")
 end)
 
 hl.on("config.reloaded", function()

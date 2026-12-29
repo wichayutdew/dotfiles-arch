@@ -268,50 +268,6 @@ device_path = /dev/video2       # IR camera path
 sface_threshold = 0.55          # Lower = more permissive (default 0.6942)
 ```
 
-## Bitwarden desktop unlock with Howdy
-
-Bitwarden uses polkit for **Unlock with system authentication**. The Arch
-vendor service at `/usr/lib/pam.d/polkit-1` includes `system-auth`, so it
-can use your existing Howdy enrollment when that stack loads
-`pam_howdy.so`. If `/etc/pam.d/polkit-1` exists, check its `auth` entries
-because it takes precedence over the vendor file.
-
-The Hyprland config already starts `hyprpolkitagent`. From your Hyprland
-session on Arch, check the agent and the unlock action.
-
-```sh
-pgrep -a -u "$(id -u)" -x hyprpolkitagent
-pkaction --action-id com.bitwarden.Bitwarden.unlock --verbose
-```
-
-If your session has no running polkit agent, start it with
-`systemctl --user start hyprpolkitagent.service`. If Bitwarden still
-doesn't show **Unlock with system authentication**, check that the session
-can reach Secret Service with
-`gdbus introspect --session --dest org.freedesktop.secrets --object-path /org/freedesktop/secrets`.
-This setup includes GNOME Keyring as the Secret Service provider.
-
-If polkit reports the unlock action as unknown, run this from the repository
-root on Arch. This is the only system file this Bitwarden setup installs.
-The condition preserves any existing policy at the destination.
-
-```sh
-if sudo test ! -e /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy &&
-   sudo test ! -L /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy; then
-  sudo install -o root -g root -m 0644 \
-    system/polkit-1/actions/com.bitwarden.Bitwarden.policy \
-    /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
-fi
-pkaction --action-id com.bitwarden.Bitwarden.unlock --verbose
-```
-
-The policy comes from Bitwarden desktop 2026.11.2. Confirm the reported
-active-session default is `auth_self`. Open Bitwarden, unlock once with
-your master password or PIN, then enable **File → Settings → Security →
-Unlock with system authentication**. Lock the vault and use that unlock
-option to test your existing Howdy enrollment.
-[Bitwarden biometric unlock](https://bitwarden.com/help/biometrics/)
-
 ## Systemctl Enable List
 
 ``` bash
