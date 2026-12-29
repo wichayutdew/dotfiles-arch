@@ -1,5 +1,8 @@
 # ignore everything
 /*
+
+# Config
+!/.config
 /.config/Bitwarden
 /.config/discord
 /.config/onlyoffice
@@ -22,21 +25,6 @@
 /.config/Postman
 /.config/herdr/session-snapshots
 
-# except these directories
-!/.config
-!/.agents
-!AGENTS.md
-!easyeffects_eq.json
-
-# except these files
-!.asdfrc
-!.gitignore
-!.gitconfig
-!README.md
-
-# pi coding agent config
-!/.pi
-
 # ignore RUST specific files
 .config/cargo/*
 !.config/cargo/config.toml
@@ -48,3 +36,16 @@
 # ignore fish environment file
 .config/fish/conf.d/environment.fish
 .config/fish/fish_variables
+
+# AI Related
+!/.agents
+!AGENTS.md
+!/.hindsight/
+/.hindsight/*
+!/.hindsight/coding-agent.json
+!/.pi
+
+!easyeffects_eq.json
+!.asdfrc
+!.gitconfig
+!README.md
