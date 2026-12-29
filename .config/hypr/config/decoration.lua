@@ -163,11 +163,3 @@ hl.layer_rule({
 	blur = true,
 	ignore_alpha = 0.25,
 })
-
-hl.layer_rule({
-	name = "desktop-adjustment-glass",
-	match = { namespace = "^desktop-adjustment$" },
-	blur = true,
-	ignore_alpha = 0.25,
-	above_lock = 1,
-})

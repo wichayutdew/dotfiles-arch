@@ -57,3 +57,6 @@
 .floating-notifications .notification-row .notification.critical .time {
   color: @on_error_container;
 }
+.floating-notifications progressbar progress {
+  background: @primary;
+}

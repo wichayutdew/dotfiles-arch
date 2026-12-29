@@ -20,7 +20,7 @@ hl.workspace_rule({ workspace = "3", monitor = "eDP-1" })
 hl.workspace_rule({ workspace = "4", monitor = "eDP-1" })
 
 -- External displays: mirror the built-in when connected. The external is
--- switched to a mirror of the built-in by script/monitor_layout.lua (a static
+-- switched to a mirror of the built-in by script/monitor_layout.sh (a static
 -- `mirror` rule cannot work here because the external connects AFTER eDP-1
 -- exists, so the mirror must be applied at runtime by the watch daemon).
 hl.monitor({

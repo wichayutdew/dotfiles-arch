@@ -20,7 +20,7 @@ hl.bind(cmd .. " + Space", hl.dsp.exec_cmd(spotlight))
 hl.bind(cmd .. " + grave", hl.dsp.exec_cmd("hyprctl switchxkblayout all next")) -- language switch
 
 ---- SCREENSHOT ----
-local screenshot = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/screenshot.lua" '
+local screenshot = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/screenshot.sh" '
 -- Region selection + annotate
 hl.bind(cmd .. " + SHIFT + F", hl.dsp.exec_cmd(screenshot .. "region"))
 -- Focused window capture
@@ -81,23 +81,19 @@ hl.bind(opt .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(opt .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 ---- SYSTEM ----
-local controls = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua" '
-local brightness = 'device=$(' .. controls .. 'backlight-device 2>/dev/null); '
-	.. 'set -- -c backlight -e4 -n2; [ -z "$device" ] || set -- "$@" -d "$device"; '
-	.. 'brightnessctl "$@" set '
+local controls = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.sh" '
 local feedback_keys = {
-	{ "XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", "volume", true },
-	{ "XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", "volume", true },
-	{ "XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "volume", false },
-	{ "XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", "mic", false },
-	{ "XF86MonBrightnessUp", brightness .. "5%+", "brightness", true },
-	{ "XF86MonBrightnessDown", brightness .. "5%-", "brightness", true },
+	{ "XF86AudioRaiseVolume", "volume-up", true },
+	{ "XF86AudioLowerVolume", "volume-down", true },
+	{ "XF86AudioMute", "volume-mute", false },
+	{ "XF86AudioMicMute", "mic-mute", false },
+	{ "XF86MonBrightnessUp", "brightness-up", true },
+	{ "XF86MonBrightnessDown", "brightness-down", true },
 }
 for _, binding in ipairs(feedback_keys) do
-	local key, command, gauge, repeat_key = binding[1], binding[2], binding[3], binding[4]
-	hl.bind(key, hl.dsp.exec_cmd(command .. " && " .. controls .. "show " .. gauge), {
+	hl.bind(binding[1], hl.dsp.exec_cmd(controls .. binding[2]), {
 		locked = true,
-		repeating = repeat_key,
+		repeating = binding[3],
 		submap_universal = true,
 	})
 end

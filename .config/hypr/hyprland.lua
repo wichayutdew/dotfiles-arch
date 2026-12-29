@@ -1,4 +1,5 @@
 require("config/keymap")
+require("config/adjustment_popup")
 require("config/monitor")
 require("config/auto_start")
 require("config/decoration")

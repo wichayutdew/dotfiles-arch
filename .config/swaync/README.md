@@ -6,7 +6,7 @@ brightness, media controls, and notifications.
 The volume and brightness keys, sliders, and mute control show a gauge at the
 top-right notification position. The popup and panel use the Waybar Matugen
 palette. The panel launcher uses the configured backlight device if present and
-otherwise uses the first available backlight. Check devices with
+otherwise selects the first available backlight. Check devices with
 `brightnessctl --list --class backlight`.
 
 When a virtual audio output is present, the main volume slider uses WirePlumber
@@ -15,23 +15,12 @@ per-app mixer is used if `show-per-app` is enabled.
 
 ## Update an existing session
 
-Install the declared packages with `./.config/install-packages.sh` from the
-repository root, then log out and back in to reload the Waybar glyph font and start the
-Lua services. `hyprctl reload` applies key bindings but does not rerun startup
-hooks. To restart only the Control Center, close the existing SwayNC process and run
-the same launcher Hyprland uses.
+After updating the dotfiles in your config directory, reload Hyprland. The
+reload applies the key bindings and refreshes the desktop helpers and Control
+Center configuration.
 
 ```sh
-pkill -x swaync
-"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua"
-```
-
-For live adjustment diagnostics, run the helper from a terminal in the Hyprland
-session. `watch` starts the observer, and `show volume` previews the current
-volume gauge.
-
-```sh
-"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua" watch
+hyprctl reload
 ```
 
 ## Credits

@@ -16,7 +16,6 @@ PACKAGES=(
   noto-fonts-cjk
   noto-fonts-emoji
   ttf-jetbrains-mono
-  ttf-jetbrains-mono-nerd
 
   # Bluetooth
   bluez
@@ -42,13 +41,6 @@ PACKAGES=(
   grim
   slurp
   satty
-  tesseract
-  tesseract-data-eng
-  tesseract-data-tha
-  wf-recorder
-  hyprpicker
-  wl-clipboard
-  galculator
 
   # GUI Apps
   ghostty
@@ -106,11 +98,6 @@ PACKAGES=(
   tree-sitter-cli
   matugen-bin
   swaync
-  gtk-layer-shell
-  lua51-lgi
-  json-glib
-  gsettings-desktop-schemas
-  libnotify
   trash-cli
   openssh
 	darkman

@@ -203,6 +203,8 @@
 
 The Hyprland config uses Alt as its Command modifier. OCR runs locally and
 leaves the clipboard unchanged if the selection is canceled or no text is found.
+It uses an existing Tesseract installation with language data and a clipboard
+command such as `wl-copy`.
 
 Hyprpaper uses `~/Pictures/wallpaper.jpg` in light mode and
 `~/Pictures/wallpaper-dim.jpg` in dark mode. When only one file exists, it is
@@ -210,8 +212,8 @@ used for both modes. From a terminal inside Hyprland, apply the current theme's
 image or check the active images with these commands.
 
 ```sh
-"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.lua" apply
-"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.lua" status
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.sh" apply
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.sh" status
 ```
 
 # Make Fish default shell

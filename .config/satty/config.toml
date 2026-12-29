@@ -7,14 +7,12 @@ floating-hack = true
 # Save filename with timestamp — Ctrl+S saves here
 output-filename = "~/Pictures/Screenshots/%Y-%m-%d_%H:%M:%S.png"
 
-# Copy command for clipboard
-copy-command = "wl-copy --type image/png"
 
-# Esc: save to clipboard, then exit
-actions-on-escape = ["save-to-clipboard", "exit"]
+# Esc: exit
+actions-on-escape = ["exit"]
 
-# Enter: save to clipboard, then exit
-actions-on-enter = ["save-to-clipboard", "exit"]
+# Enter: copy to clipboard
+actions-on-enter = ["save-to-clipboard"]
 
 # Exit after save-to-file (Ctrl+S) but NOT after copy
 early-exit = ["save", "save-as"]
