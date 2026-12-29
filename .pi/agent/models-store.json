@@ -2998,13 +2998,13 @@
           "text"
         ],
         "cost": {
-          "input": 0.5808,
-          "output": 1.7424,
-          "cacheRead": 0.05808,
+          "input": 0.77,
+          "output": 4.3,
+          "cacheRead": 0.274,
           "cacheWrite": 0
         },
-        "contextWindow": 1000000,
-        "maxTokens": 393216,
+        "contextWindow": 1048576,
+        "maxTokens": 943718,
         "compat": {
           "thinkingFormat": "openrouter",
           "supportsStrictMode": true,
@@ -5431,13 +5431,13 @@
           "text"
         ],
         "cost": {
-          "input": 0.5808,
-          "output": 1.7424,
-          "cacheRead": 0.05808,
+          "input": 0.77,
+          "output": 4.3,
+          "cacheRead": 0.274,
           "cacheWrite": 0
         },
-        "contextWindow": 1000000,
-        "maxTokens": 393216,
+        "contextWindow": 1048576,
+        "maxTokens": 943718,
         "compat": {
           "thinkingFormat": "openrouter",
           "supportsStrictMode": true,
@@ -7584,9 +7584,9 @@
           "image"
         ],
         "cost": {
-          "input": 0.083,
-          "output": 0.139,
-          "cacheRead": 0.042,
+          "input": 0.045,
+          "output": 0.075,
+          "cacheRead": 0.022,
           "cacheWrite": 0
         },
         "contextWindow": 262144,
@@ -21253,12 +21253,12 @@
           "image"
         ],
         "cost": {
-          "input": 0.192,
+          "input": 0.24,
           "output": 0,
           "cacheRead": 0,
           "cacheWrite": 0
         },
-        "contextWindow": 65537,
+        "contextWindow": 65536,
         "compat": {
           "imageInput": "state-image-urls",
           "sendImageOptInHeader": false
@@ -22409,6 +22409,6 @@
         }
       }
     ],
-    "checkedAt": 1798554798846
+    "checkedAt": 1798533124426
   }
 }

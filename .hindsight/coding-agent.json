@@ -1,6 +1,0 @@
-{
-  "apiUrl": "https://hindsight.mackarel-pike.ts.net:8443",
-  "apiToken": "bda3114e44cc8dee7cea078405920868e92b1ef1f45b1e9f1e9ef43fb021348d",
-  "autoInject": "pages",
-  "serverMode": "self-hosted"
-}
