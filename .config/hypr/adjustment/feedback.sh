@@ -2,6 +2,7 @@
 set -euo pipefail
 source "${BASH_SOURCE[0]%/*}/../desktop.sh"
 
+panel_volume=${BASH_SOURCE[0]%/*}/panel-volume.sh
 sink=@DEFAULT_AUDIO_SINK@
 source_node=@DEFAULT_AUDIO_SOURCE@
 
@@ -64,6 +65,7 @@ case "${1:-}" in
         ;;
     volume-set)
         [[ ${2:-} =~ ^(100|[0-9]{1,2})$ ]] || exit 64
+        if "$panel_volume" consume "$2"; then exit 0; fi
         wpctl set-volume "$sink" "$2%"
         kind=volume
         ;;
@@ -73,6 +75,7 @@ esac
 case $1 in
     volume-up|volume-down)
         pw-play --latency=20ms --volume=0.2 "${BASH_SOURCE[0]%/*}/volume-tick.wav" >/dev/null 2>&1 &
+        "$panel_volume" sync >/dev/null 2>&1 &
         ;;
 esac
 
