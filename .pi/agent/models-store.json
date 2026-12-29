@@ -5396,8 +5396,8 @@
           "text"
         ],
         "cost": {
-          "input": 0.89,
-          "output": 1.5069,
+          "input": 0.85866,
+          "output": 1.5217,
           "cacheRead": 0.2,
           "cacheWrite": 0
         },
@@ -7584,13 +7584,13 @@
           "image"
         ],
         "cost": {
-          "input": 0.08,
-          "output": 0.133,
-          "cacheRead": 0.04,
+          "input": 0.095,
+          "output": 0.29,
+          "cacheRead": 0.05605,
           "cacheWrite": 0
         },
-        "contextWindow": 262144,
-        "maxTokens": 16384,
+        "contextWindow": 131072,
+        "maxTokens": 65536,
         "compat": {
           "thinkingFormat": "openrouter",
           "supportsStrictMode": true,
@@ -22409,6 +22409,6 @@
         }
       }
     ],
-    "checkedAt": 1798475603515
+    "checkedAt": 1798490249219
   }
 }

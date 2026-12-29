@@ -28,7 +28,9 @@
   "theme": "system",
   "fullscreenExitOutput": "transcript",
   "fullscreenScrollbar": "auto",
-  "extensions": [],
+  "extensions": [
+    "/home/wichayutdew/.hindsight/coding-agents/dist/pi.js"
+  ],
   "showHardwareCursor": false,
   "markdown": {
     "mermaid": "streaming"

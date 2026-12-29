@@ -9,7 +9,7 @@ local browser = "ladybird"
 local pwdManager = "bitwarden"
 local notes = "obsidian"
 local music = "spotify"
-local agentHarness = "grok-build"
+-- local agentHarness = "grok-build"
 
 local cmd = "ALT"
 local opt = "SUPER"
@@ -38,7 +38,7 @@ hl.define_submap("🚀", function()
 	hl.bind("P", hl.dsp.exec_cmd(pwdManager))
 	hl.bind("N", hl.dsp.exec_cmd(notes))
 	hl.bind("M", hl.dsp.exec_cmd(music))
-	hl.bind("J", hl.dsp.exec_cmd(agentHarness))
+	-- hl.bind("J", hl.dsp.exec_cmd(agentHarness))
 	hl.bind("catchall", hl.dsp.submap("reset"))
 end)
 hl.bind(opt .. " + A", hl.dsp.submap("🚀"))
