@@ -13,8 +13,9 @@ backlight. Check devices with
 
 When a virtual audio output is present, the main volume slider uses WirePlumber
 directly. It reads the current level each time the panel opens and follows the
-physical volume keys while open when GTK accessibility is available. SwayNC's
-built-in per-app mixer is used if `show-per-app` is enabled.
+physical volume and mute keys while open when GTK accessibility is available.
+Mute empties the track and unmute restores the saved level. SwayNC's built-in
+per-app mixer is used if `show-per-app` is enabled.
 
 ## Update an existing session
 

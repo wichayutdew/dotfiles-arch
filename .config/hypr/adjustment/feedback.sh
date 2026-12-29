@@ -60,6 +60,7 @@ case "${1:-}" in
         ;;
     volume-level)
         volume_state "$sink"
+        if (( muted )); then value=0; fi
         printf '%s\n' "$(( value > 100 ? 100 : value ))"
         exit
         ;;
@@ -75,12 +76,16 @@ esac
 case $1 in
     volume-up|volume-down)
         pw-play --latency=20ms --volume=0.2 "${BASH_SOURCE[0]%/*}/volume-tick.wav" >/dev/null 2>&1 &
-        "$panel_volume" sync >/dev/null 2>&1 &
         ;;
 esac
 
 case $kind in
-    volume) volume_state "$sink" || exit 0 ;;
+    volume)
+        volume_state "$sink" || exit 0
+        if [[ $1 != volume-set ]] || (( muted )); then
+            "$panel_volume" sync >/dev/null 2>&1 &
+        fi
+        ;;
     mic) volume_state "$source_node" || exit 0 ;;
     brightness)
         if [[ -z $device ]]; then device=$(backlight_device) || device=; fi
