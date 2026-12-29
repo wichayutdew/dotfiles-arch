@@ -6,12 +6,6 @@ local Gio, GLib = lgi.Gio, lgi.GLib
 local signal_add = lgi.require("GLibUnix", "2.0").signal_add
 
 local sink, source = "@DEFAULT_AUDIO_SINK@", "@DEFAULT_AUDIO_SOURCE@"
-local actions = {
-    ["volume-up"] = { "volume", "set-volume", "-l", "1", sink, "5%+" },
-    ["volume-down"] = { "volume", "set-volume", sink, "5%-" },
-    ["volume-mute"] = { "volume", "set-mute", sink, "toggle" },
-    ["mic-mute"] = { "mic", "set-mute", source, "toggle" },
-}
 local controls = { "volume", "mic", "brightness" }
 local icons = {
     volume = { "audio-volume-high-symbolic", "audio-volume-muted-symbolic" },
@@ -37,28 +31,6 @@ local function read_state(control)
     end
     local output = desktop.run({ "wpctl", "get-volume", control == "volume" and sink or source })
     if output then return tonumber(output:match("Volume: ([%d.]+)")), output:find("[MUTED]", 1, true) ~= nil end
-end
-
-local function alter(action, input)
-    if action == "volume-set" then
-        local level = tonumber(input)
-        assert(level and level >= 0 and level <= 100, "invalid volume percentage")
-        return "volume", desktop.run({ "wpctl", "set-volume", sink, ("%.0f%%"):format(level) })
-    end
-    local audio = actions[action]
-    if audio then
-        local argv = { "wpctl" }
-        for index = 2, #audio do argv[#argv + 1] = audio[index] end
-        return audio[1], desktop.run(argv)
-    end
-    if action ~= "brightness-up" and action ~= "brightness-down" then
-        return nil, nil, "unknown action " .. tostring(action)
-    end
-    local device, path = desktop.backlight()
-    if not device then return nil, nil, "no backlight device found" end
-    backlight_path = path
-    return "brightness", desktop.run({ "brightnessctl", "-c", "backlight", "-d", device,
-        "-e4", "-n2", "set", action == "brightness-up" and "5%+" or "5%-" })
 end
 
 local window, icon, gauge, layer, gtk
@@ -202,6 +174,11 @@ local function start_watcher(app)
     end)
 end
 
+if arg[1] == "backlight-device" then
+    local device = desktop.backlight()
+    if device then print(device) end
+    return
+end
 if arg[1] == "volume-level" then
     local value = assert(read_state("volume"), "could not read output volume")
     print(math.floor(math.min(value, 1) * 100 + 0.5))
@@ -209,11 +186,19 @@ if arg[1] == "volume-level" then
 end
 
 local app = desktop.application("io.github.wichayutdew.LuaDesktopAdjustment", function(app, action, input)
-    if action == "watch" then start_watcher(app); return end
-    local control, output, error = alter(action, input)
-    assert(output, "desktop adjustment: " .. (error or "could not apply " .. tostring(action)))
+    if action == "volume-set" then
+        local value = tonumber(input)
+        assert(value and value >= 0 and value <= 100, "invalid volume percentage")
+        local output, failure = desktop.run({ "wpctl", "set-volume", sink, ("%.0f%%"):format(value) })
+        assert(output, failure or "could not set volume")
+        input = "volume"
+    elseif action ~= "watch" and action ~= "show" then
+        return 64
+    end
     start_watcher(app)
-    assert(sample(control, true), "desktop adjustment: could not read " .. control)
+    if action == "watch" then return end
+    assert(icons[input], "unknown adjustment control")
+    assert(sample(input, true), "could not read " .. input)
 end)
 local function quit()
     if subscription then subscription:force_exit() end

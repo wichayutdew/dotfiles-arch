@@ -1,8 +1,7 @@
 # SwayNC configuration
 
-The Control Center opens from the Waybar bell. Its shortcuts select a screenshot
-region, start or stop a region recording, copy a color, open the calculator, or
-toggle mute. Recordings are saved in your Videos folder.
+The Control Center opens from the Waybar bell. It shows Do Not Disturb, volume,
+brightness, media controls, and notifications.
 
 The volume and brightness keys, sliders, and mute control show a gauge at the
 top-right notification position. The popup and panel use the Waybar Matugen
@@ -24,12 +23,12 @@ the same launcher Hyprland uses.
 
 ```sh
 pkill -x swaync
-"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua" start
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua"
 ```
 
 For live adjustment diagnostics, run the helper from a terminal in the Hyprland
-session. `watch` starts the observer, and `volume-up` also exercises on-demand
-popup startup.
+session. `watch` starts the observer, and `show volume` previews the current
+volume gauge.
 
 ```sh
 "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua" watch

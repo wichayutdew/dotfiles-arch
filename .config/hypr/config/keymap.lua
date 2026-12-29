@@ -20,13 +20,14 @@ hl.bind(cmd .. " + Space", hl.dsp.exec_cmd(spotlight))
 hl.bind(cmd .. " + grave", hl.dsp.exec_cmd("hyprctl switchxkblayout all next")) -- language switch
 
 ---- SCREENSHOT ----
-local script = os.getenv("HOME") .. "/.config/hypr/script"
+local screenshot = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/screenshot.lua" '
 -- Region selection + annotate
-hl.bind(cmd .. " + SHIFT + F", hl.dsp.exec_cmd(script .. "/screenshot.sh region"))
+hl.bind(cmd .. " + SHIFT + F", hl.dsp.exec_cmd(screenshot .. "region"))
 -- Focused window capture
-hl.bind(cmd .. " + SHIFT + G", hl.dsp.exec_cmd(script .. "/screenshot.sh window"))
+hl.bind(cmd .. " + SHIFT + G", hl.dsp.exec_cmd(screenshot .. "window"))
 -- Full screen capture
-hl.bind(cmd .. " + SHIFT + H", hl.dsp.exec_cmd(script .. "/screenshot.sh full"))
+hl.bind(cmd .. " + SHIFT + H", hl.dsp.exec_cmd(screenshot .. "full"))
+hl.bind(cmd .. " + SHIFT + K", hl.dsp.exec_cmd(screenshot .. "ocr"))
 
 ---- SCREEN LOCK ----
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("swaylock"))
@@ -81,17 +82,24 @@ hl.bind(opt .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 ---- SYSTEM ----
 local controls = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua" '
+local brightness = 'device=$(' .. controls .. 'backlight-device 2>/dev/null); '
+	.. 'set -- -c backlight -e4 -n2; [ -z "$device" ] || set -- "$@" -d "$device"; '
+	.. 'brightnessctl "$@" set '
 local feedback_keys = {
-	{ "XF86AudioRaiseVolume", "volume-up" },
-	{ "XF86AudioLowerVolume", "volume-down" },
-	{ "XF86AudioMute", "volume-mute" },
-	{ "XF86AudioMicMute", "mic-mute" },
-	{ "XF86MonBrightnessUp", "brightness-up" },
-	{ "XF86MonBrightnessDown", "brightness-down" },
+	{ "XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", "volume", true },
+	{ "XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", "volume", true },
+	{ "XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "volume", false },
+	{ "XF86AudioMicMute", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", "mic", false },
+	{ "XF86MonBrightnessUp", brightness .. "5%+", "brightness", true },
+	{ "XF86MonBrightnessDown", brightness .. "5%-", "brightness", true },
 }
 for _, binding in ipairs(feedback_keys) do
-	local key, action = binding[1], binding[2]
-	hl.bind(key, hl.dsp.exec_cmd(controls .. action), { locked = true, repeating = not action:match("-mute$") })
+	local key, command, gauge, repeat_key = binding[1], binding[2], binding[3], binding[4]
+	hl.bind(key, hl.dsp.exec_cmd(command .. " && " .. controls .. "show " .. gauge), {
+		locked = true,
+		repeating = repeat_key,
+		submap_universal = true,
+	})
 end
 
 -- Requires playerctl

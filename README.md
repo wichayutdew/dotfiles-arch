@@ -192,6 +192,28 @@
     ./install-packages.sh
 ```
 
+## Screenshots, OCR, and wallpaper
+
+| Shortcut | Action |
+| --- | --- |
+| Alt+Shift+F | Select a region and open it in Satty |
+| Alt+Shift+G | Open a capture of the focused window in Satty |
+| Alt+Shift+H | Open a full-screen capture in Satty |
+| Alt+Shift+K | Select a region and copy recognized English or Thai text |
+
+The Hyprland config uses Alt as its Command modifier. OCR runs locally and
+leaves the clipboard unchanged if the selection is canceled or no text is found.
+
+Hyprpaper uses `~/Pictures/wallpaper.jpg` in light mode and
+`~/Pictures/wallpaper-dim.jpg` in dark mode. When only one file exists, it is
+used for both modes. From a terminal inside Hyprland, apply the current theme's
+image or check the active images with these commands.
+
+```sh
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.lua" apply
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.lua" status
+```
+
 # Make Fish default shell
 
 ```bash

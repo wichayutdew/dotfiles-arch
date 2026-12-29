@@ -4,11 +4,14 @@ local Json = lgi.require("Json", "1.0")
 local desktop = { config = GLib.get_user_config_dir() }
 local backlights = os.getenv("HYPR_BACKLIGHT_DIR") or "/sys/class/backlight"
 
-function desktop.run(args)
+function desktop.run(args, environment)
     table.insert(args, 1, "2")
     table.insert(args, 1, "timeout")
     local launcher = Gio.SubprocessLauncher.new(Gio.SubprocessFlags.STDOUT_PIPE + Gio.SubprocessFlags.STDERR_PIPE)
     launcher:setenv("LC_ALL", "C", true)
+    for name, value in pairs(environment or {}) do
+        launcher:setenv(name, value, true)
+    end
     local process, error = launcher:spawnv(args)
     if not process then return nil, tostring(error) end
     local output, stderr = process:communicate_utf8()
@@ -21,6 +24,30 @@ end
 function desktop.json(output)
     local parser = Json.Parser()
     if output and parser:load_from_data(output, #output) then return parser:get_root() end
+end
+
+function desktop.monitors(all, environment)
+    local args = { os.getenv("HYPRCTL") or "hyprctl", "-j", "monitors" }
+    if all then args[#args + 1] = "all" end
+    local response, failure = desktop.run(args, environment)
+    local root = desktop.json(response)
+    local array = root and root:get_array()
+    if not array then return nil, failure or "invalid monitor response" end
+    local monitors = {}
+    for i = 0, array:get_length() - 1 do
+        local entry = array:get_object_element(i)
+        local mirror = entry:get_string_member_with_default("mirrorOf", "none")
+        monitors[#monitors + 1] = {
+            id = entry:get_int_member_with_default("id", -1),
+            name = entry:get_string_member("name"),
+            mirror = mirror ~= "none" and mirror ~= "" and mirror or nil,
+            disabled = entry:get_boolean_member_with_default("disabled", false),
+            width = entry:get_int_member_with_default("width", 0),
+            height = entry:get_int_member_with_default("height", 0),
+            scale = entry:get_double_member_with_default("scale", 1),
+        }
+    end
+    return monitors
 end
 
 function desktop.backlight_config()

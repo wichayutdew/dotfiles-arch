@@ -1,6 +1,5 @@
 .widget-title,
 .widget-dnd,
-.widget-buttons-grid,
 .widget-volume,
 .widget-slider.volume,
 .widget-backlight {
@@ -13,7 +12,6 @@
 }
 
 .widget-dnd,
-.widget-buttons-grid,
 .widget-slider.volume,
 .widget-volume {
   border-top: 1px solid alpha(@on_surface, 0.14);

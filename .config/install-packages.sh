@@ -42,6 +42,9 @@ PACKAGES=(
   grim
   slurp
   satty
+  tesseract
+  tesseract-data-eng
+  tesseract-data-tha
   wf-recorder
   hyprpicker
   wl-clipboard

@@ -28,7 +28,6 @@
   "widgets": [
     "title",
     "dnd",
-    "buttons-grid",
     "volume",
     "backlight",
     "mpris",
@@ -42,30 +41,6 @@
     },
     "dnd": {
       "text": "Do Not Disturb"
-    },
-    "buttons-grid": {
-      "actions": [
-        {
-          "label": "",
-          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" screenshot"
-        },
-        {
-          "label": "󰹑",
-          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" record"
-        },
-        {
-          "label": "",
-          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" picker"
-        },
-        {
-          "label": "󰪚",
-          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/control-center.lua\\\" calculator"
-        },
-        {
-          "label": "󰝟",
-          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.lua\\\" volume-mute"
-        }
-      ]
     },
     "mpris": {
       "image-size": 56,
