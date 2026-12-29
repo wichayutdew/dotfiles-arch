@@ -21,6 +21,7 @@
 /.config/obs-studio
 /.config/Postman
 /.config/herdr/session-snapshots
+/.config/Cursor
 
 # except these directories
 !/.config
