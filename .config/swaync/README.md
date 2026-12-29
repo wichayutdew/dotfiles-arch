@@ -49,39 +49,15 @@ Example:
 
 ### Backlight Device
 
-Backlight device names may differ depending on your hardware.
+The brightness keys and overlay use the backlight device selected in SwayNC
+when available. Check available devices with `brightnessctl --list --class backlight`
+and set `widget-config.backlight.device` if your display uses a different name.
 
-Default config:
+### Adjustment overlay
 
-```json
-"backlight": {
-  "label": "󰃠 ",
-  "device": "intel_backlight"
-}
-```
-
-Check available backlight devices:
-
-```bash
-ls /sys/class/backlight
-```
-
-Example output:
-
-```bash
-intel_backlight
-amdgpu_bl0
-nvidia_wmi_ec_backlight
-```
-
-Use your device name in the config:
-
-```json
-"backlight": {
-  "label": "󰃠 ",
-  "device": "your_device_name"
-}
-```
+Hyprland starts the GTK layer-shell overlay with `hypr/adjustment/controls.py watch`.
+The volume, mute and backlight controls show a short gauge in the top-right
+notification area. The overlay and panel follow Waybar's Matugen palette.
 
 ---
 

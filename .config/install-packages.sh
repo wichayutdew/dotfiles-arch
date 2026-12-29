@@ -98,6 +98,9 @@ PACKAGES=(
   tree-sitter-cli
   matugen-bin
   swaync
+  gtk4-layer-shell
+  python-gobject
+  python-cairo
   trash-cli
   openssh
 	darkman

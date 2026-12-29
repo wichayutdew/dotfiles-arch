@@ -5,37 +5,12 @@
     "persistent-workspaces": {
       "*": [1, 2, 3, 4]
     },
-    "window-rewrite-default": "󰊠",
-    "window-rewrite": {
-      // --- Work ---
-      "ghostty": "󰆍",
-      "onlyoffice": "󰏆",
-      "zen": "",
-      "zennotes": "󰹕",
-      // --- Apps ---
-      "discord": "",
-      "spotify": "",
-      "org.kde.kdeconnect.app": "󰦉",
-      "org.qbittorrent.qBittorrent": "󰘿",
-      // --- Graphics & Visual ---
-      "xdg-desktop-portal-gtk": "",
-      "nemo": "",
-      "yazi": "󰇥",
-      "satty": "󰄄",
-      "mpv": "󰕼",
-      // --- System ---
-      "blueman-manager": "",
-      "pavucontrol": "󱕂",
-      "nmgui": "󰐻",
-      // --- Tool ---
-      "nwg-look": "󰒓",
-      "qt5ct": "󰒓",
-      "qt6ct": "󰒓",
-      "designer": "󰒓",
-      "linguist": "󰒓",
-      "assistant": "󰒓",
-      "pixeltool": "󰒓",
-      "qdbusviewer": "󰒓"
+    "workspace-taskbar": {
+      "enable": true,
+      "format": "{icon}",
+      "icon-size": 16,
+      "icon-theme": "DotfilesWorkspace",
+      "on-click-window": "\"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/activate-app-workspace.sh\" {address} {button}"
     },
     "format-icons": {
       "active": "󰮯",

@@ -1,61 +1,29 @@
-@import url("./tokens/variables.css");
-@import url("./tokens/title-dnd.css");
-@import url("./tokens/button-grid.css");
-@import url("./tokens/slider.css");
-@import url("./tokens/mpris.css");
-@import url("./tokens/notification.css");
+@import url("../waybar/tokens/colors.css");
+@import url("tokens/title-dnd.css");
+@import url("tokens/button-grid.css");
+@import url("tokens/slider.css");
+@import url("tokens/mpris.css");
+@import url("tokens/notification.css");
 
-* {
-  outline-width: 0px;
-  outline-style: none;
-  font-size: 16px;
+.control-center,
+.floating-notifications {
+  color: @on_surface;
+  font-family: "Noto Sans", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
 }
 
-.background,
-.view {
-  background: transparent;
-}
-
-button {
-  outline: none;
+.control-center *,
+.floating-notifications * {
   box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
 }
 
-button:focus {
-  outline-width: 2px;
-  outline-style: solid;
-  outline-offset: 2px;
-}
-
-/* --- MAIN CONTAINER --- */
 .control-center {
-  padding: 20px 14px;
-  background: var(--bg-panel);
-  border: 2px solid var(--border-glass);
-  border-radius: var(--radius-panel);
-}
-
-/* --- SCROLLBAR --- */
-.control-center scrollbar {
-  background: transparent;
-  border: none;
-}
-
-.control-center scrollbar slider {
-  background: var(--accent-dim);
-  transition: background var(--t-fast);
-}
-
-.control-center scrollbar slider:hover {
-  background: var(--accent-hover);
-}
-
-/* --- NOTIFICATION GROUP --- */
-.notification-group.collapsed {
-  background: var(--bg-widget);
-  border-radius: var(--radius-widget);
-}
-
-.notification-row {
-  padding: 6px 1px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  border: 1px solid alpha(@on_surface, 0.24);
+  background-color: alpha(@surface_container, 0.87);
+  background-image: linear-gradient(145deg, alpha(@on_surface, 0.15), transparent 45%);
+  box-shadow: none;
 }

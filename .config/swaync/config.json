@@ -1,5 +1,6 @@
 {
   "layer": "overlay",
+  "cssPriority": "user",
   "control-center-layer": "top",
   "keyboard-shortcuts": true,
   "transition-time": 200,
@@ -8,16 +9,16 @@
   "time-format": "%H:%M",
   "positionX": "right",
   "positionY": "top",
-  "fit-to-screen": true,
-  "control-center-width": 360,
-  "control-center-height": 0,
+  "fit-to-screen": false,
+  "control-center-width": 318,
+  "control-center-height": -1,
   "control-center-margin-top": 8,
   "control-center-margin-bottom": 8,
   "control-center-margin-right": 8,
   "control-center-margin-left": 0,
-  "notification-window-width": 380,
+  "notification-window-width": 364,
   "notification-icon": true,
-  "notification-icon-size": 48,
+  "notification-icon-size": 36,
   "app-icon-size": 20,
   "notification-close-button-position": "right",
   "notification-visibility": {},
@@ -59,6 +60,10 @@
         {
           "label": "󰪚",
           "command": "swaync-client -cp; galculator"
+        },
+        {
+          "label": "󰝟",
+          "command": "\\\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/controls.py\\\" volume-mute"
         }
       ]
     },

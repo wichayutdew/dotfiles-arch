@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Dotfiles Workspace
+Inherits=Adwaita,hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=16
+MinSize=8
+MaxSize=256
+Type=Scalable
+Context=Applications

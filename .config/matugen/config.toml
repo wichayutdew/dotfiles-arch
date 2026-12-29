@@ -4,4 +4,4 @@ reload_apps = false
 [templates.waybar]
 input_path = "~/.config/matugen/templates/waybar-colors.css"
 output_path = "~/.config/waybar/tokens/colors.css"
-post_hook = "pkill -SIGUSR2 waybar"
+post_hook = "pkill -SIGUSR2 -x waybar || true; swaync-client --reload-css --skip-wait || true"
