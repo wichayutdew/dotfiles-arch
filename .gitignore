@@ -1,0 +1,51 @@
+# ignore everything
+/*
+
+# Config
+!/.config
+/.config/Bitwarden
+/.config/discord
+/.config/onlyoffice
+/.config/dconf
+/.config/mozilla
+/.config/BraveSoftware
+/.config/chromium
+/.config/google-chrome-beta
+/.config/google-chrome-unstable
+/.config/google-chrome
+/.config/microsoft-edge-dev
+/.config/vivaldi-snapshot
+/.config/vivaldi
+/.config/pulse
+/.config/spotify
+/.config/obsidian
+/.config/Ladybird
+/.config/Raindrop.io
+/.config/obs-studio
+/.config/Postman
+/.config/herdr/session-snapshots
+
+# ignore RUST specific files
+.config/cargo/*
+!.config/cargo/config.toml
+!.config/cargo/.gitignore
+
+# ignore GitHub CLI authentication files
+.config/gh/hosts.yml
+
+# ignore fish environment file
+.config/fish/conf.d/environment.fish
+.config/fish/fish_variables
+
+# AI Related
+!/.agents
+!AGENTS.md
+!/.hindsight/
+/.hindsight/*
+!/.hindsight/coding-agent.json
+!/.pi
+
+!easyeffects_eq.json
+!.asdfrc
+!.gitconfig
+!README.md
