@@ -6,7 +6,7 @@
 local spotlight = "vicinae toggle"
 local terminal = "ghostty"
 local browser = "ladybird"
-local pwdManager = "bitwarden"
+local pwdManager = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/bitwarden-session.sh"'
 local notes = "obsidian"
 local music = "spotify"
 -- local agentHarness = "grok-build"
