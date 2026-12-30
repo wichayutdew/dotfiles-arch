@@ -11,7 +11,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(desktop_session)
 	hl.exec_cmd('"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/run-waybar.sh"')
 	hl.exec_cmd("vicinae server")
-	hl.exec_cmd('"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/bitwarden-session.sh" --autostart')
 	hl.exec_cmd(polkit_session)
 end)
 
