@@ -116,6 +116,14 @@ hl.config({
 -- https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
+hl.window_rule({
+	name = "disable-auto-hdr-for-affected-apps",
+	match = {
+		class = "(?i)^((io[.]raindrop[.])?raindrop([.]io|io)?|bitwarden(-app)?|com[.]bitwarden[.](bitwarden|desktop)|(md[.]obsidian[.])?obsidian)$",
+	},
+	no_auto_hdr = true,
+})
+
 -- Example window rules that are useful
 -- local suppressMaximizeRule = hl.window_rule({
 -- 	-- Ignore maximize requests from all apps. You'll probably like this.
