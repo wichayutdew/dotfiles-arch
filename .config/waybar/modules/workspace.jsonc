@@ -7,6 +7,12 @@
     },
     "window-rewrite-default": "󰊠",
     "window-rewrite": {
+      "class<(org[.]ladybird[.])?ladybird(-bin)?>": "<span font_family=\"Dotfiles Workspace\">&#xF0000;</span>",
+      "class<(com[.]openai[.])?chatgpt(-desktop)?>": "<span font_family=\"Dotfiles Workspace\">&#xF0001;</span>",
+      "class<(com[.]xai[.])?grok[ ._-]*build>": "<span font_family=\"Dotfiles Workspace\">&#xF0002;</span>",
+      "class<(com[.]bitwarden[.])?bitwarden>": "<span font_family=\"Dotfiles Workspace\">&#xF0003;</span>",
+      "class<com[.]bitwarden[.]desktop>": "<span font_family=\"Dotfiles Workspace\">&#xF0003;</span>",
+      "class<(io[.]raindrop[.])?raindrop([.]io|io)?>": "<span font_family=\"Dotfiles Workspace\">&#xF0004;</span>",
       // --- Work ---
       "ghostty": "󰆍",
       "onlyoffice": "󰏆",

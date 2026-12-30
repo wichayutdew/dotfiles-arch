@@ -39,6 +39,9 @@ hl.config({
 	animations = {
 		enabled = true,
 	},
+	render = {
+		cm_auto_hdr = 0,
+	},
 	xwayland = {
 		force_zero_scaling = true,
 	},
@@ -155,4 +158,11 @@ hl.window_rule({
 	match = { class = "hyprland-run" },
 	move = "20 monitor_h-120",
 	float = true,
+})
+
+hl.layer_rule({
+	name = "notification-glass",
+	match = { namespace = "^(swaync-control-center|swaync-notification-window)$" },
+	blur = true,
+	ignore_alpha = 0.25,
 })

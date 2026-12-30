@@ -2,6 +2,7 @@
  * @author Muhammad Haikal Hakim
  * @repository https://github.com/haikal-hakim/athena
  */
+[
 {
   "layer": "top",
   "height": 42,
@@ -39,4 +40,23 @@
     "clock",
     "group/tray-group"
   ]
+},
+{
+  "name": "adjustment",
+  "layer": "overlay",
+  "position": "top",
+  "width": 170,
+  "height": 30,
+  "margin-top": 8,
+  "exclusive": false,
+  "passthrough": true,
+  "modules-center": ["custom/adjustment"],
+  "custom/adjustment": {
+    "exec": "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/scripts/adjustment.sh\"",
+    "return-type": "json",
+    "hide-empty-text": true,
+    "restart-interval": 1,
+    "tooltip": false
+  }
 }
+]

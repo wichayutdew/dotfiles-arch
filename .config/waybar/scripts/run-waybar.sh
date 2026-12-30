@@ -73,7 +73,8 @@ while true; do
             sleep 1
             last_sig="$sig"
             echo "[run-waybar] starting waybar on instance $sig" >> "$LOG"
-            HYPRLAND_INSTANCE_SIGNATURE="$sig" setsid waybar >> "$LOG" 2>&1 &
+            FONTCONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/fonts/fonts.conf" \
+                HYPRLAND_INSTANCE_SIGNATURE="$sig" setsid waybar >> "$LOG" 2>&1 &
         fi
     else
         # no live compositor: drop the bar until one appears

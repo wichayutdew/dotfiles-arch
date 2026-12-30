@@ -41,6 +41,10 @@ PACKAGES=(
   grim
   slurp
   satty
+  tesseract
+  tesseract-data-eng
+  tesseract-data-tha
+  wl-clipboard
 
   # GUI Apps
   ghostty

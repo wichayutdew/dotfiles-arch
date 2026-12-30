@@ -1,94 +1,33 @@
-# SwayNC Configuration
+# SwayNC configuration
 
-Simple SwayNC configuration for Hyprland with:
+The Control Center opens from the Waybar bell. It shows Do Not Disturb, volume,
+brightness, media controls, and notifications.
 
-- Notification Center
-- Do Not Disturb toggle
-- Buttons Grid shortcuts
-- Volume slider
-- Backlight slider
-- MPRIS media controls
-- Notification history
+The volume and brightness keys and mute control show a compact gauge below the
+middle of the menu bar while the panel is open or closed. Volume up and down
+play a short tick through the active audio output. The panel and
+notifications use the Waybar Matugen palette. The panel launcher uses the
+configured backlight device if present and otherwise selects the first available
+backlight. Check devices with
+`brightnessctl --list --class backlight`.
 
----
+When a virtual audio output is present, the main volume slider uses WirePlumber
+directly. It reads the current level each time the panel opens and follows the
+physical volume and mute keys while open when GTK accessibility is available.
+Mute empties the track and unmute restores the saved level. SwayNC's built-in
+per-app mixer is used if `show-per-app` is enabled.
 
-### Dependencies
+## Update an existing session
 
-| Dependency | Purpose |
-| :--- | :--- |
-| **`grimblast`** | Screenshot utility. |
-| **`hyprpicker`** | Color picker utility. |
-| **`wl-screenrec`** | Screen and audio recorder. |
-| **`galculator`** | Calculator with scientific and algebraic modes. |
+After updating the dotfiles in your config directory, reload Hyprland and
+Waybar to apply the key bindings, desktop helpers, and adjustment gauge.
 
----
-
-### Buttons Grid
-
-The `buttons-grid` section uses custom scripts for screenshot and screen recording commands to keep the configuration clean and easier to manage.
-
-Example:
-
-```json
-"actions": [
-  {
-    "label": "",
-    "command": "swaync-client -cp; sleep 0.3; path/to/your/script.sh"
-  },
-  {
-    "label": "󰹑",
-    "command": "swaync-client -cp; sleep 0.3; path/to/your/script.sh"
-  }
-]
+```sh
+hyprctl reload
+pkill -USR2 -u "$(id -u)" -x waybar
 ```
 
-> [!NOTE]
-> Make sure your script has been given permission.
+## Credits
 
----
-
-### Backlight Device
-
-Backlight device names may differ depending on your hardware.
-
-Default config:
-
-```json
-"backlight": {
-  "label": "󰃠 ",
-  "device": "intel_backlight"
-}
-```
-
-Check available backlight devices:
-
-```bash
-ls /sys/class/backlight
-```
-
-Example output:
-
-```bash
-intel_backlight
-amdgpu_bl0
-nvidia_wmi_ec_backlight
-```
-
-Use your device name in the config:
-
-```json
-"backlight": {
-  "label": "󰃠 ",
-  "device": "your_device_name"
-}
-```
-
----
-
-# Credits
-
-* **[SwayNC](https://github.com/ErikReider/SwayNotificationCenter)** - Created by **ErikReider**. Thanks for the customizable notifications and panel center.
-* Along with the developers and contributors.
-
----
-Developed by Muhammad Haikal Hakim.
+[SwayNC](https://github.com/ErikReider/SwayNotificationCenter) by Erik Reider
+and contributors. Original dotfile configuration by Muhammad Haikal Hakim.

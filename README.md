@@ -192,6 +192,35 @@
     ./install-packages.sh
 ```
 
+## Screenshots, OCR, and wallpaper
+
+| Shortcut | Action |
+| --- | --- |
+| Alt+Shift+F | Select a region and open it in Satty |
+| Alt+Shift+G | Open a capture of the focused window in Satty |
+| Alt+Shift+H | Open a full-screen capture in Satty |
+| Alt+Shift+K | Select a region and copy recognized English or Thai text |
+
+The Hyprland config uses Alt as its Command modifier. OCR runs locally and
+leaves the clipboard unchanged if the selection is canceled or no text is found.
+The package installer includes Tesseract, English and Thai language data, and
+the Wayland clipboard tool. To install just the OCR dependencies, run:
+
+```sh
+yay -S --needed tesseract tesseract-data-eng tesseract-data-tha wl-clipboard
+```
+
+Hyprpaper uses `~/Pictures/wallpaper.jpg` in light mode and
+`~/Pictures/wallpaper-dim.jpg` in dark mode. When only one file exists, it is
+used for both modes. The wallpaper follows Darkman when it is running and
+GSettings otherwise. From a terminal inside Hyprland, apply the current theme's
+image or check the active images with these commands.
+
+```sh
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.sh" apply
+"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/wallpaper.sh" status
+```
+
 # Make Fish default shell
 
 ```bash
@@ -247,7 +276,6 @@ systemctl --user enable bluetooth.service
 systemctl --user enable NetworkManager
 systemctl --user enable power-profiles-daemon
 sudo systemctl enable linux-enable-ir-emitter
-systemctl --user enable hyprpolkitagent-git
 sudo systemctl enable docker
 ```
 

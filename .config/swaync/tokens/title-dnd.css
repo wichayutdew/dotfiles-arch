@@ -1,63 +1,45 @@
-/* --- WIDGET: TITLE --- */
-.widget-title {
-  margin: 0 0 6px 0;
-  padding: 8px 12px;
-  background: var(--bg-widget);
-  border-bottom: 1px solid var(--border-subtle);
+.widget-title,
+.widget-dnd,
+.widget-volume,
+.widget-slider.volume,
+.widget-backlight {
+  margin: 0;
+  padding: 9px 2px;
+  border: none;
+  border-radius: 0;
+  color: @on_surface;
+  background: transparent;
 }
 
-.widget-title>label {
-  margin-left: 7px;
-  color: var(--text-primary);
+.widget-dnd,
+.widget-slider.volume,
+.widget-volume {
+  border-top: 1px solid alpha(@on_surface, 0.14);
 }
 
-.widget-title>button {
-  padding: 4px 10px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--btn-off);
-  background: var(--bg-tile);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-btn);
-  transition: background var(--t-fast), border-color var(--t-fast);
+.widget-title > label {
+  font-size: 15px;
+  font-weight: 700;
+  margin-right: 8px;
 }
 
-.widget-title>button:hover {
-  color: var(--text-hover);
-  background-color: var(--hover-dim);
+.widget-dnd label {
+  color: @on_surface;
+  font-size: 13px;
 }
 
-/* --- WIDGET: DND --- */
-.widget-dnd {
-  margin: 4px 0 4px 0;
-  padding: 6px 12px;
-  background: var(--bg-widget);
-  border-radius: var(--radius-widget);
+.widget-dnd switch {
+  background: @outline_variant;
 }
 
-.widget-dnd>label {
-  margin-left: 6px;
-  color: var(--text-primary);
+.widget-dnd switch:checked {
+  background: @primary;
 }
 
-.widget-dnd>switch {
-  min-width: 42px;
-  min-height: 22px;
-  background: var(--bg-tile);
-  border: 1px solid var(--border-glass);
-  border-radius: 20px;
-  transition: background var(--t-mid), border-color var(--t-mid);
+.widget-dnd switch slider {
+  background: @on_surface;
 }
 
-.widget-dnd>switch:checked {
-  background: var(--btn-on);
-}
-
-.widget-dnd>switch slider {
-  min-width: 14px;
-  min-height: 14px;
-  margin: 4px 4px;
-  background: var(--btn-off);
-  border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+.widget-dnd switch:checked slider {
+  background: @on_primary;
 }

@@ -20,13 +20,14 @@ hl.bind(cmd .. " + Space", hl.dsp.exec_cmd(spotlight))
 hl.bind(cmd .. " + grave", hl.dsp.exec_cmd("hyprctl switchxkblayout all next")) -- language switch
 
 ---- SCREENSHOT ----
-local script = os.getenv("HOME") .. "/.config/hypr/script"
+local screenshot = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/script/screenshot.sh" '
 -- Region selection + annotate
-hl.bind(cmd .. " + SHIFT + F", hl.dsp.exec_cmd(script .. "/screenshot.sh region"))
+hl.bind(cmd .. " + SHIFT + F", hl.dsp.exec_cmd(screenshot .. "region"))
 -- Focused window capture
-hl.bind(cmd .. " + SHIFT + G", hl.dsp.exec_cmd(script .. "/screenshot.sh window"))
+hl.bind(cmd .. " + SHIFT + G", hl.dsp.exec_cmd(screenshot .. "window"))
 -- Full screen capture
-hl.bind(cmd .. " + SHIFT + H", hl.dsp.exec_cmd(script .. "/screenshot.sh full"))
+hl.bind(cmd .. " + SHIFT + H", hl.dsp.exec_cmd(screenshot .. "full"))
+hl.bind(cmd .. " + SHIFT + K", hl.dsp.exec_cmd(screenshot .. "ocr"))
 
 ---- SCREEN LOCK ----
 hl.bind("CTRL + ALT + Q", hl.dsp.exec_cmd("swaylock"))
@@ -55,7 +56,12 @@ hl.define_submap("🪟", function()
 	hl.bind("SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 	hl.bind("SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 	hl.bind("T", hl.dsp.window.float({ action = "toggle" }))
-	hl.bind("F", hl.dsp.window.fullscreen({ action = "toggle" }))
+	hl.bind("F", function()
+		local window = hl.get_active_window()
+		if window then
+			hl.dispatch(hl.dsp.window.fullscreen({ window = window, mode = "fullscreen", action = "toggle" }))
+		end
+	end)
 	hl.bind("Q", hl.dsp.submap("reset"))
 end)
 hl.bind(opt .. " + B", hl.dsp.submap("🪟"))
@@ -75,28 +81,22 @@ hl.bind(opt .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(opt .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 ---- SYSTEM ----
-hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+local controls = '"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/adjustment/feedback.sh" '
+local feedback_keys = {
+	{ "XF86AudioRaiseVolume", "volume-up", true },
+	{ "XF86AudioLowerVolume", "volume-down", true },
+	{ "XF86AudioMute", "volume-mute", false },
+	{ "XF86AudioMicMute", "mic-mute", false },
+	{ "XF86MonBrightnessUp", "brightness-up", true },
+	{ "XF86MonBrightnessDown", "brightness-down", true },
+}
+for _, binding in ipairs(feedback_keys) do
+	hl.bind(binding[1], hl.dsp.exec_cmd(controls .. binding[2]), {
+		locked = true,
+		repeating = binding[3],
+		submap_universal = true,
+	})
+end
 
 -- Requires playerctl
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
